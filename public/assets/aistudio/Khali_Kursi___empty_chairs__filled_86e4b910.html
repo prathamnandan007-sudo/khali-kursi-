@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khali Kursi – empty chairs, filled</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#14213d;--muted:#5d6579;--red:#d62839;--blue:#1d4e9e;--line:#dcd8cd;--ok:#1b7f4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--surface:#18203a;--ink:#f1efe8;--muted:#a3abc2;--red:#ff5566;--blue:#6ea0ff;--line:#2b3556;--ok:#4fd08a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1424;--surface:#18203a;--ink:#f1efe8;--muted:#a3abc2;--red:#ff5566;--blue:#6ea0ff;--line:#2b3556;--ok:#4fd08a;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+.pole{height:14px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,#fff 14px 28px,var(--blue) 28px 42px,#fff 42px 56px)}
+header{max-width:720px;margin:0 auto;padding:22px 18px 8px}
+h1{font-size:2.1rem;font-weight:800;margin:0;letter-spacing:-.02em}
+header p{margin:4px 0 0;color:var(--muted)}
+.logo{display:flex;align-items:center;gap:14px}
+.mark{flex:none;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--red),var(--blue));display:grid;place-items:center;color:#fff;transform:rotate(-8deg);box-shadow:0 10px 22px rgba(29,78,158,.38);transition:transform .3s}
+.mark:hover{transform:rotate(5deg) scale(1.08)}
+.mark svg{width:34px;height:34px}
+.wm{display:flex;flex-direction:column;line-height:.88}
+.wm small{font-size:.72rem;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.wm em{font-style:normal;font-size:2.6rem;font-weight:800;letter-spacing:-.04em;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm em::after{content:"";display:block;height:4px;width:46%;margin-top:6px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--red) 0 8px,transparent 8px 12px)}
+.tabs{display:flex;gap:6px;margin:18px 0 0;padding:4px;background:var(--line);border-radius:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:10px;border-radius:9px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:8px 18px 60px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:6px 12px;border-radius:99px;cursor:pointer;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.deal{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--red);border-radius:10px;padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 14px}
+.deal h3{margin:0;font-size:1.15rem}
+.meta{color:var(--muted);font-size:.9rem}
+.off{font-size:2rem;font-weight:800;color:var(--red);text-align:right;line-height:1}
+.price{text-align:right;font-size:.9rem;color:var(--muted)}
+.price s{opacity:.7}
+.row{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+.timer.low{color:var(--red)}
+.btn{border:0;background:var(--red);color:#fff;font:inherit;font-weight:700;padding:10px 18px;border-radius:9px;cursor:pointer}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.btn.alt{background:var(--blue)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+.card h2{margin:0 0 10px;font-size:1.2rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,select{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.stat b{font-size:1.6rem;display:block}
+.stat span{color:var(--muted);font-size:.85rem}
+.modal{position:fixed;inset:0;background:rgba(10,14,28,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.open{display:flex}
+.ticket{background:var(--surface);border-radius:14px;padding:24px;max-width:340px;width:100%;text-align:center;border-top:12px solid var(--ok)}
+.code{font-size:2.6rem;font-weight:800;letter-spacing:.12em;margin:8px 0;color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.show{opacity:1}
+.hidden{display:none}
+.rule{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.92rem}
+.badge{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+.badge.ok{background:rgba(27,127,75,.15);color:var(--ok)}
+.badge.mid{background:rgba(214,160,40,.2);color:#b57a00}
+.badge.busy{background:rgba(214,40,57,.14);color:var(--red)}
+.friend{grid-column:1/-1;display:flex;gap:8px;align-items:center;margin:2px 0 0;padding:8px 10px;border:1.5px dashed var(--blue);border-radius:8px;font-size:.9rem;cursor:pointer}
+.friend input{width:auto}
+.qr{display:flex;justify-content:center;margin:10px 0}
+.qr svg{width:170px;height:170px;border-radius:6px;border:1px solid var(--line)}
+.kill{border:2px solid var(--red)}
+.kill.on{background:rgba(214,40,57,.1)}
+.kbtn{width:100%;font-size:1.1rem;padding:14px}
+.kbtn.resume{background:var(--ok)}
+.deal.paused{opacity:.65;border-left-color:var(--muted)}
+.sr{position:absolute;left:-9999px}
+#search{margin-top:12px}
+.link{background:none;border:0;padding:0;margin-top:4px;color:var(--blue);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;text-decoration:underline}
+.as{display:block;text-align:center;text-decoration:none;font-size:.9rem}
+.mapbox svg{width:100%;height:auto;display:block}
+.ticket h4{margin:14px 0 4px}
+.loc{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.heart{background:none;border:0;color:var(--red);font-size:1.15rem;cursor:pointer;padding:0 4px}
+.role{background:radial-gradient(900px 420px at 8% -8%,rgba(214,40,57,.20),transparent 60%),radial-gradient(800px 460px at 100% 105%,rgba(29,78,158,.24),transparent 60%),var(--bg);align-items:stretch;padding:0;overflow:auto}
+.rolewrap{margin:auto;width:100%;max-width:760px;padding:0 18px 34px}
+.rolewrap .pole{margin:0 -18px 26px}
+.hello{display:flex;align-items:center;gap:12px;margin-bottom:14px;animation:rise .5s both}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.25rem;color:#fff;background:linear-gradient(135deg,var(--red),var(--blue));box-shadow:0 6px 16px rgba(29,78,158,.35)}
+.hello small{display:block;color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hello b{font-size:1.05rem}
+.rolewrap h2{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 8px;animation:rise .5s .05s both}
+.rolewrap h2 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rolesub{color:var(--muted);margin:0 0 22px;animation:rise .5s .1s both}
+.rolegrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.rolecard{position:relative;overflow:hidden;border:0;border-radius:22px;padding:22px 20px;text-align:left;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:300px;justify-content:flex-end;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 26px rgba(20,33,61,.22);animation:rise .55s both}
+.rolecard.dealcard{background:linear-gradient(155deg,#ff5a6b 0%,#d62839 55%,#9c1424 100%);animation-delay:.15s}
+.rolecard.shop{background:linear-gradient(155deg,#4f86e0 0%,#1d4e9e 55%,#12336b 100%);animation-delay:.25s}
+.rolecard:hover,.rolecard:focus-visible{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 18px 36px rgba(20,33,61,.34)}
+.rolecard:active{transform:scale(.98)}
+.rolecard::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 12px,transparent 12px 24px);pointer-events:none}
+.rolecard .chairart{position:absolute;right:-18px;top:-8px;width:170px;height:170px;opacity:.22;transform:rotate(12deg);transition:transform .3s,opacity .3s}
+.rolecard:hover .chairart{transform:rotate(2deg) scale(1.08);opacity:.34}
+.rolecard .tag{position:relative;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);padding:4px 11px;border-radius:99px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.rolecard .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.rolecard .big{position:relative;font-size:3.2rem;font-weight:800;line-height:.95;letter-spacing:-.04em;margin-top:auto}
+.rolecard b{position:relative;font-size:1.45rem}
+.rolecard>span:not(.chairart):not(.tag):not(.big):not(.go){position:relative;opacity:.92;font-size:.95rem}
+.rolecard .go{position:relative;margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-weight:700;background:#fff;color:#14213d;padding:9px 16px;border-radius:99px;align-self:flex-start;transition:gap .2s}
+.rolecard:hover .go{gap:14px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;animation:rise .55s .35s both}
+.perk{flex:1 1 150px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.9rem;font-weight:600}
+.perk span{font-size:1.3rem}
+.roleout{margin-top:20px;animation:rise .55s .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+@media (max-width:520px){.rolegrid{grid-template-columns:1fr}.rolecard{min-height:210px}.rolewrap h2{font-size:2rem}.rolecard .big{font-size:2.6rem}.rolecard .chairart{width:130px;height:130px}}
+.rolewrap{position:relative;z-index:1;padding-top:34px}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite alternate}
+.blob.b1{width:340px;height:340px;background:var(--red);left:-90px;top:12%}
+.blob.b2{width:380px;height:380px;background:var(--blue);right:-110px;bottom:4%;animation-delay:-6s}
+.blob.b3{width:200px;height:200px;background:#ffb703;right:22%;top:-60px;opacity:.3;animation-delay:-3s}
+.fchair{position:fixed;width:64px;height:64px;color:var(--ink);opacity:.07;pointer-events:none;z-index:0;animation:bob 6s ease-in-out infinite}
+.fchair.c1{left:6%;bottom:14%}.fchair.c2{right:8%;top:20%;width:90px;height:90px;animation-delay:-2s}.fchair.c3{left:46%;bottom:3%;width:48px;height:48px;animation-delay:-4s}
+.ticker{margin:-12px -18px 22px;overflow:hidden;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem;letter-spacing:.04em;white-space:nowrap;padding:8px 0}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+.ticker span{margin:0 22px}
+.rolewrap h2{font-size:3rem}
+.rolesub{font-size:1.05rem}
+.rolecard{min-height:340px;border:1px solid rgba(255,255,255,.25)}
+.rolecard.dealcard{box-shadow:0 18px 40px rgba(214,40,57,.38)}
+.rolecard.shop{box-shadow:0 18px 40px rgba(29,78,158,.42)}
+.rolecard::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);transition:left .7s;pointer-events:none}
+.rolecard:hover::after{left:130%}
+.rolecard .big{font-size:3.8rem;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.rolecard b{font-size:1.6rem}
+.rolecard .go{box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.perk{backdrop-filter:blur(6px);background:color-mix(in srgb,var(--surface) 82%,transparent);transition:transform .2s}
+.perk:hover{transform:translateY(-3px)}
+.avatar{width:54px;height:54px;font-size:1.45rem;outline:3px solid var(--surface);box-shadow:0 0 0 6px rgba(214,40,57,.18),0 8px 20px rgba(29,78,158,.35)}
+@keyframes drift{to{transform:translate(50px,-40px) scale(1.15)}}
+@keyframes bob{50%{transform:translateY(-18px) rotate(6deg)}}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (max-width:520px){.rolewrap h2{font-size:2.3rem}.rolecard{min-height:230px}.rolecard .big{font-size:2.9rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+#who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* student-friendly refresh */
+body{background:radial-gradient(720px 400px at 0% 0%,color-mix(in srgb,var(--red) 17%,transparent),transparent 65%),radial-gradient(720px 440px at 100% 10%,color-mix(in srgb,var(--blue) 20%,transparent),transparent 65%),radial-gradient(600px 400px at 50% 100%,color-mix(in srgb,#ffb703 14%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
+header p{font-weight:500}
+.tabs{gap:4px;padding:5px;background:color-mix(in srgb,var(--surface) 72%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 18px rgba(20,33,61,.08)}
+.tabs button{border-radius:99px;transition:background .2s,color .2s,transform .15s}
+.tabs button:active{transform:scale(.97)}
+.tabs button[aria-selected="true"]{background:linear-gradient(135deg,var(--red),var(--blue));color:#fff;box-shadow:0 6px 14px rgba(29,78,158,.35)}
+.loc{border-radius:18px;background:color-mix(in srgb,var(--surface) 78%,transparent);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(20,33,61,.07)}
+input,select{border-radius:14px;background:color-mix(in srgb,var(--surface) 85%,transparent);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 20%,transparent)}
+.chip{border-radius:99px;padding:7px 14px;font-weight:600;background:color-mix(in srgb,var(--surface) 85%,transparent);transition:transform .15s,box-shadow .15s}
+.chip:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(20,33,61,.12)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--red),var(--blue));color:#fff;border-color:transparent}
+.deal{position:relative;border:1px solid var(--line);border-left:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;margin:16px 0;box-shadow:0 10px 28px rgba(20,33,61,.10);transition:transform .2s,box-shadow .2s;overflow:hidden}
+.deal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,var(--red),var(--blue))}
+.deal:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(20,33,61,.18)}
+.deal.paused::before{background:var(--muted)}
+.deal h3{font-size:1.25rem;letter-spacing:-.01em}
+.off{justify-self:end;align-self:start;text-align:center;font-size:1.9rem;color:#fff;background:linear-gradient(135deg,#ff5a6b,var(--red));padding:10px 14px;border-radius:18px;transform:rotate(4deg);box-shadow:0 8px 18px rgba(214,40,57,.38);line-height:1}
+.off span{opacity:.9}
+.deal.paused .off{background:var(--muted);box-shadow:none}
+.price b{font-size:1.15rem}
+.friend{border-radius:14px;background:color-mix(in srgb,var(--blue) 9%,transparent);border-style:solid;border-width:1px;border-color:color-mix(in srgb,var(--blue) 35%,transparent)}
+.btn{border-radius:99px;padding:11px 22px;background:linear-gradient(135deg,#ff5a6b,var(--red));box-shadow:0 8px 18px rgba(214,40,57,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 22px rgba(214,40,57,.42)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn.alt{background:linear-gradient(135deg,#4f86e0,var(--blue));box-shadow:0 8px 18px rgba(29,78,158,.35)}
+.btn:disabled{box-shadow:none}
+.timer{background:color-mix(in srgb,var(--ink) 8%,transparent);padding:5px 12px;border-radius:99px;font-size:.9rem}
+.timer::before{content:"⏳ "}
+.timer.low{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.badge{padding:3px 11px}
+.card{border-radius:22px;box-shadow:0 10px 26px rgba(20,33,61,.08)}
+.stat{border-radius:18px;box-shadow:0 6px 16px rgba(20,33,61,.07)}
+.stat b{background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.empty{border:2px dashed var(--line);border-radius:20px}
+.toast{background:linear-gradient(135deg,var(--red),var(--blue));color:#fff;box-shadow:0 10px 24px rgba(29,78,158,.4)}
+.bars{display:flex;gap:10px;align-items:flex-end;height:112px;margin-top:14px;padding:0 4px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%;font-size:.74rem;color:var(--muted);font-weight:600}
+.bar i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:color-mix(in srgb,var(--blue) 32%,transparent);transition:height .4s}
+.bar.best{color:var(--ink)}
+.bar.best i{background:linear-gradient(180deg,var(--red),var(--blue))}
+.suggest{margin:12px 0;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#ffb703 16%,transparent);border:1px solid color-mix(in srgb,#ffb703 45%,transparent)}
+.suggest .chip{margin-top:8px}
+/* simpler layout */
+#cats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-right:-18px}
+#cats::-webkit-scrollbar{display:none}
+#cats .chip{flex:none;white-space:nowrap}
+#customer.fx-closed #filters,#customer.fx-closed .sortrow{display:none}
+#shop:not(.hidden){display:flex;flex-direction:column}
+#postCard{order:1}#redeemCard{order:2}#killCard{order:3}#dash{order:4}#crowdCard{order:5}#earnCard{order:6}#repeatCard{order:7}#addCard{order:8}#gstCard{order:9}
+label[for="sCat"],#sCat{display:none}
+.card.fold>h2{cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin:0}
+.card.fold>h2::after{content:"⌄";color:var(--muted);transition:transform .2s}
+.card.fold:not(.closed)>h2{margin-bottom:10px}
+.card.fold:not(.closed)>h2::after{transform:rotate(180deg)}
+.card.fold.closed>*:not(h2){display:none}
+/* phone fixes: lighter effects, no sticky hover, faster taps */
+html{-webkit-text-size-adjust:100%}
+button,.chip,a,input,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{background-attachment:scroll}
+@media (max-width:700px){
+.blob,.fchair{display:none}
+.tabs,.loc,.perk,.rolecard .tag,input,select,.chip{backdrop-filter:none}
+.rolecard::after{display:none}
+.rolecard,.perks,.hello,.rolewrap h2,.rolesub,.roleout{animation:none}
+.rolecard .tag i{animation:none}
+}
+@media (hover:none){
+.deal:hover,.chip:hover,.btn:hover:not(:disabled),.rolecard:hover,.perk:hover,.mark:hover{transform:none;box-shadow:inherit}
+.rolecard:hover .chairart{transform:rotate(12deg) scale(1)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="currentColor" d="M28 8h44a6 6 0 0 1 6 6l-3 38H25L22 14a6 6 0 0 1 6-6zm-6 50h56a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5zm4 22h7l-3 16h-7zm40 0h7l3 16h-7z"/><path fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M39 30l8 8 15-16"/></svg></span><span class="wm"><small>Khali</small><em>Kursi</em></span><span class="sr"> Khali Kursi</span></h1>
+  <p>Empty chairs near you, filled at a discount.</p>
+  <p class="meta" id="who"></p>
+  <div class="tabs hidden" id="tabs" role="tablist">
+    <button role="tab" id="tabC" aria-selected="true">Deals</button>
+    <button role="tab" id="tabS" aria-selected="false">I run a shop</button>
+    <button role="tab" id="tabA" aria-selected="false">My account</button>
+  </div>
+</header>
+
+<main>
+<section id="customer" class="fx-closed">
+  <div class="loc"><div><b id="locName">Ashta</b><div class="meta" id="locSub">Sample shops are placed around you. Tap Change to use GPS or type your area.</div></div><button class="chip" id="locBtn">Change</button></div>
+  <label class="sr" for="search">Search offers</label>
+  <input id="search" type="search" placeholder="Search haircut, turf, laundry..." autocomplete="off">
+  <div class="filters" id="cats" role="group" aria-label="Category"></div>
+  <p style="margin:2px 0 0"><button class="chip" id="fxBtn" aria-expanded="false">⚙ Filters &amp; sort</button></p>
+  <div class="filters" id="filters"></div>
+  <div class="two sortrow" style="grid-template-columns:auto 1fr;align-items:center"><label for="sort" style="margin:0">Sort by</label><select id="sort"><option value="near">Nearest</option><option value="off">Biggest discount</option><option value="end">Ending soon</option><option value="rate">Top rated</option><option value="price">Lowest price</option></select></div>
+  <div id="deals"></div>
+</section>
+
+<section id="account" class="hidden">
+  <div class="stats">
+    <div class="stat"><b id="aSaved">₹0</b><span>saved so far</span></div>
+    <div class="stat"><b id="aVisits">0</b><span>visits done</span></div>
+    <div class="stat"><b id="aStamp">0/5</b><span>visits to a free ₹50 credit</span></div>
+  </div>
+  <div class="card"><h2>My bookings</h2><div id="aBookings"></div></div>
+  <div class="card"><h2>Saved shops</h2><div id="aFavs"></div></div>
+  <div class="card fold closed"><h2>My free windows</h2>
+    <p class="meta">You only get alerts that fit your schedule, so they never feel like spam.</p>
+    <div class="two"><div><label for="aDays">Days</label><select id="aDays"><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="all">Every day</option></select></div>
+    <div><label for="aSlot">Time</label><select id="aSlot"><option value="any">Any time</option><option value="11-15">11 AM to 3 PM</option><option value="15-18">3 PM to 6 PM</option><option value="18-21">6 PM to 9 PM</option></select></div></div>
+    <div class="two"><div><label for="aKm">Within</label><select id="aKm"><option value="1">1 km</option><option value="2" selected>2 km</option><option value="5">5 km</option><option value="30">Anywhere</option></select></div>
+    <div><label for="aCat">Looking for</label><select id="aCat"></select></div></div>
+    <button class="btn alt" id="aTest" style="width:100%;margin-top:12px">Send me a test alert</button>
+    <p class="meta" id="aSum"></p>
+    <div id="aMatch"></div>
+  </div>
+</section>
+
+<section id="shop" class="hidden">
+  <p class="meta">Two steps: post an offer, then redeem customers with their PIN. Everything else is below.</p>
+  <div class="card fold closed" id="dash"><h2>Your shop at a glance</h2>
+    <p class="meta">Showing <b id="dName"></b>. Switch shops in the offer form below.</p>
+    <div class="stats">
+      <div class="stat"><b id="dFilled">0</b><span>seats filled</span></div>
+      <div class="stat"><b id="dEarned">₹0</b><span>money earned</span></div>
+      <div class="stat"><b id="dMiss">0</b><span>no-shows</span></div>
+      <div class="stat"><b id="dBest">-</b><span id="dBestR">best time of day</span></div>
+    </div>
+    <div class="bars" id="dBars" role="img" aria-label="Busy times by time of day"></div>
+    <p class="meta">Taller bars mean busier. Bars use sample history until your own bookings build up.</p>
+  </div>
+  <div class="card fold closed" id="gstCard"><h2>Your GST number</h2>
+    <p class="meta" id="gstState"></p>
+    <label for="gstIn2">GSTIN (15 characters)</label>
+    <input id="gstIn2" maxlength="15" autocomplete="off" placeholder="23ABCPE1234F1Z5" style="text-transform:uppercase">
+    <p class="meta" id="gstMsg2" role="status"></p>
+    <button class="btn alt" id="gstGo2" style="width:100%">Verify and save GSTIN</button>
+    <p style="text-align:center;margin:10px 0 0"><button class="link" id="gstDemo2">Fill a sample GSTIN (demo)</button></p>
+  </div>
+  <div class="card fold closed" id="addCard"><h2>Add your shop</h2>
+    <p class="meta" id="gstLine"></p>
+    <div class="two"><div><label for="rName">Shop name</label><input id="rName" placeholder="Sharma Salon" autocomplete="off"></div><div><label for="rArea">Area</label><input id="rArea" placeholder="Main Market" autocomplete="off"></div></div>
+    <div class="two"><div><label for="rCat">Type of shop</label><select id="rCat"></select></div><div><label for="rKm">Distance from city centre (km)</label><input id="rKm" type="number" step="0.1" min="0.1" value="1"></div></div>
+    <label class="friend" style="margin-top:10px"><input type="checkbox" id="rOwn"> I own or manage this shop</label>
+    <button class="chip" id="rGps" type="button" style="margin-top:10px">Use my GPS as the shop location</button>
+    <button class="btn alt" id="rAdd" style="width:100%;margin-top:12px">Add my shop</button>
+    <p class="meta">After adding it, post your first offer below.</p></div>
+  <div class="card kill" id="killCard">
+    <h2>Shop too busy?</h2>
+    <p class="meta" id="killMsg"></p>
+    <button class="btn kbtn" id="kill">Stop: we're full</button>
+  </div>
+  <div class="card" id="postCard">
+    <h2>Empty chair? Tell nearby students</h2>
+    <label for="sShop">Your shop</label>
+    <select id="sShop"></select>
+    <label for="sCat">What are you selling?</label>
+    <select id="sCat"></select>
+    <div class="filters" id="quick" style="margin:8px 0 0"></div>
+    <div class="two">
+      <div><label for="sSvc">Service</label><input id="sSvc" value="Haircut + Beard"></div>
+      <div><label for="sPrice">Full price (₹)</label><input id="sPrice" type="number" value="200" min="10"></div>
+    </div>
+    <div class="two">
+      <div><label for="sSeats">Seats free</label><select id="sSeats"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+      <div><label for="sOff">Discount</label><select id="sOff"><option>20</option><option>30</option><option selected>40</option><option>50</option></select></div>
+    </div>
+    <label for="sMin">Offer open for</label>
+    <select id="sMin"><option value="1">1 minute (demo)</option><option value="30">30 minutes</option><option value="60" selected>60 minutes</option><option value="90">90 minutes</option></select>
+    <div class="suggest" id="suggest"></div>
+    <p class="meta">Offer stays open only while seats last. Weekend peak hours never get discounts.</p>
+    <button class="btn" id="post" style="width:100%">Post offer now</button>
+  </div>
+
+  <div class="card" id="redeemCard"><h2>Redeem a customer</h2>
+    <label for="pin">Enter the 4-digit PIN, or scan the QR on their screen</label>
+    <div class="two"><input id="pin" inputmode="numeric" placeholder="1234" autocomplete="off"><button class="btn alt" id="redeem">Redeem</button></div>
+    <div id="bookings" style="margin-top:10px"></div>
+    <p class="meta">Only redeemed customers count toward revenue and commission.</p></div>
+  <div class="card fold closed" id="crowdCard"><h2>Crowd meter</h2><label for="sCrowd">How busy is your shop right now?</label><select id="sCrowd"><option value="0">Empty: zero wait</option><option value="10">A few people: about 10 min</option><option value="25">Packed: about 25 min</option></select><p class="meta">Customers see this badge on your offers. Update it anytime.</p></div>
+  <div class="card fold closed" id="earnCard"><h2>Offers &amp; commission</h2><div class="stats">
+    <div class="stat"><b id="stPosted">0</b><span>offers posted</span></div>
+    <div class="stat"><b id="stClaims">0</b><span>customers booked</span></div>
+    <div class="stat"><b id="stShowed">0</b><span>showed up</span></div>
+    <div class="stat"><b id="stRev">₹0</b><span>extra revenue</span></div>
+    <div class="stat"><b id="stComm">₹0</b><span>commission due</span></div>
+  </div></div>
+
+  <div class="card fold closed" id="repeatCard">
+    <h2>Repeat offers (set once)</h2>
+    <div id="rules"></div>
+    <div class="two"><div><label for="rpDays">Repeat on</label><select id="rpDays"><option value="1,2,3,4,5">Every weekday</option><option value="1,2,3">Mon to Wed</option><option value="2,3,4">Tue to Thu</option><option value="4,5">Thu and Fri</option></select></div><div><label for="rpOff">Discount</label><select id="rpOff"><option>20</option><option>30</option><option selected>35</option><option>40</option><option>50</option></select></div></div>
+    <div class="two"><div><label for="rpFrom">From</label><input id="rpFrom" type="time" value="14:00"></div><div><label for="rpTo">To</label><input id="rpTo" type="time" value="16:00"></div></div>
+    <p class="meta">Uses the service, price and seats from the offer form above.</p>
+    <button class="btn alt" id="rpAdd" style="width:100%">Save repeat offer</button>
+    <p class="meta">Each repeat offer goes live 30 minutes before its slot on the days you pick. Weekends never get discounts. The page must be open for it to post.</p>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="ticket">
+    <h3 id="mTitle" style="margin:0">Seat booked</h3>
+    <p class="meta" id="mInfo"></p>
+    <div id="qr" class="qr" aria-hidden="true"></div>
+    <div class="code" id="mCode"></div>
+    <p class="meta">Show this QR or say the 4-digit PIN at the shop. It holds your seat for 15 minutes.</p>
+    <button class="btn" id="mMap" style="margin-right:8px">Map &amp; reviews</button><button class="btn alt" id="mClose">Done</button>
+  </div>
+</div>
+<div class="modal" id="info" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+  <div class="ticket" style="border-top-color:var(--blue);text-align:left;max-width:420px;max-height:90vh;overflow:auto">
+    <h3 id="iTitle" style="margin:0"></h3>
+    <p class="meta" id="iMeta"></p>
+    <div class="mapbox" id="iMap"></div>
+    <p class="meta">Rough distance from you. Open Google Maps for the real route and Google reviews.</p>
+    <div class="two"><a class="btn alt as" id="iDir" target="_blank" rel="noopener">Directions</a><a class="btn as" id="iGoogle" target="_blank" rel="noopener">Google reviews</a></div>
+    <h4>Student reviews</h4>
+    <div id="iRevs"></div>
+    <label for="vStar">Your rating</label>
+    <select id="vStar"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>
+    <label for="vText">Your review</label>
+    <input id="vText" placeholder="How was it?" autocomplete="off">
+    <button class="btn" id="vSend" style="width:100%;margin-top:10px">Post review</button>
+    <button class="btn alt" id="iClose" style="width:100%;margin-top:8px">Close</button>
+  </div>
+</div>
+<div class="modal open" id="login" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+  <div class="ticket" style="border-top-color:var(--red);text-align:left;max-width:380px;max-height:92vh;overflow:auto">
+    <h3 id="lTitle" style="margin:0">Sign in to Khali Kursi</h3>
+    <p class="meta">Book seats, redeem offers and post reviews.</p>
+    <label for="lName">Your name</label>
+    <input id="lName" autocomplete="name" placeholder="Aarav Sharma">
+    <h4>Mobile number</h4>
+    <div class="two"><input id="lPhone" type="tel" inputmode="numeric" placeholder="98765 43210" autocomplete="off" aria-label="Mobile number"><button class="btn" id="lSend">Send OTP</button></div>
+    <div id="otpBox" class="hidden">
+      <label for="lOtp">Enter the 4-digit OTP</label>
+      <div class="two"><input id="lOtp" inputmode="numeric" maxlength="4" autocomplete="off"><button class="btn alt" id="lVerify">Verify</button></div>
+      <p class="meta" id="otpHint"></p>
+    </div>
+    <p class="meta" style="text-align:center">or</p>
+    <button class="btn alt" id="lGoogle" style="width:100%">Continue with Google</button>
+    <div id="gBox" class="hidden">
+      <label for="lEmail">Google email</label>
+      <div class="two"><input id="lEmail" type="email" placeholder="you@gmail.com" autocomplete="off"><button class="btn" id="lGo">Continue</button></div>
+    </div>
+    <p style="text-align:center;margin:14px 0 0"><button class="link" id="lGuest">Continue as guest</button></p>
+    <p class="meta">Demo sign-in. No real SMS or Google account is used.</p>
+  </div>
+</div>
+<div class="modal" id="locModal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="ticket" style="border-top-color:var(--blue);text-align:left;max-width:380px">
+    <h3 id="gTitle" style="margin:0">Set your location</h3>
+    <p class="meta">We show the closest empty seats first.</p>
+    <button class="btn" id="gpsBtn" style="width:100%">Use my current location (GPS)</button>
+    <p class="meta" id="gpsStatus" role="status"></p>
+    <h4>Pick an area</h4>
+    <div class="filters" id="areas"></div>
+    <h4>Or type your own</h4>
+    <div class="two" style="grid-template-columns:1fr auto"><input id="areaIn" placeholder="e.g. Station Road" autocomplete="off" maxlength="40"><button class="btn alt" id="areaGo">Set</button></div>
+    <button class="btn alt" id="gClose" style="width:100%;margin-top:8px">Close</button>
+  </div>
+</div>
+<div class="modal role" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="rlTitle">
+  <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i><i class="blob b3" aria-hidden="true"></i>
+  <svg class="fchair c1" aria-hidden="true"><use href="#chairIco"/></svg><svg class="fchair c2" aria-hidden="true"><use href="#chairIco"/></svg><svg class="fchair c3" aria-hidden="true"><use href="#chairIco"/></svg>
+  <div class="rolewrap">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="chairIco" viewBox="0 0 100 100"><path fill="currentColor" d="M28 8h44a6 6 0 0 1 6 6l-3 38H25L22 14a6 6 0 0 1 6-6zm-6 50h56a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5zm4 22h7l-3 16h-7zm40 0h7l3 16h-7z"/></symbol></svg>
+    <div class="hello"><div class="avatar" id="rlAv" aria-hidden="true">K</div><div><small>Welcome</small><b id="rlName"></b></div></div>
+    <h2 id="rlTitle">What brings you <em>here today?</em></h2>
+    <p class="rolesub">Pick a side. You can switch anytime.</p>
+    <div class="rolegrid">
+      <button class="rolecard dealcard" id="roleDeal"><svg class="chairart" aria-hidden="true"><use href="#chairIco"/></svg><span class="tag"><i></i>Live offers</span><span class="big">40% off</span><b>I want a deal</b><span>Grab empty seats near you, right now.</span><span class="go">Find deals <span aria-hidden="true">→</span></span></button>
+      <button class="rolecard shop" id="roleShop"><svg class="chairart" aria-hidden="true"><use href="#chairIco"/></svg><span class="tag"><i></i>For owners</span><span class="big">2 seats free</span><b>I run a shop</b><span>Fill your quiet hours with walk-ins.</span><span class="go">Open my shop <span aria-hidden="true">→</span></span></button>
+    </div>
+    <div class="perks">
+      <div class="perk"><span aria-hidden="true">⏱️</span>Offers with live countdowns</div>
+      <div class="perk"><span aria-hidden="true">📍</span>Shops near you</div>
+      <div class="perk"><span aria-hidden="true">🎟️</span>Quick QR check-in</div>
+    </div>
+    <p class="roleout"><button class="chip" id="roleOut">Not you? Sign in again</button></p>
+  </div>
+</div>
+<div class="modal" id="gstModal" role="dialog" aria-modal="true" aria-labelledby="gsTitle">
+  <div class="ticket" style="border-top-color:var(--blue);text-align:left;max-width:380px">
+    <h3 id="gsTitle" style="margin:0">Verify your GST number</h3>
+    <p class="meta">Shop owners must verify a GSTIN before they can add or manage a shop.</p>
+    <label for="gstIn">GSTIN (15 characters)</label>
+    <input id="gstIn" maxlength="15" autocomplete="off" placeholder="23ABCPE1234F1Z5" style="text-transform:uppercase">
+    <p id="gstMsg" class="meta" role="status"></p>
+    <button class="btn" id="gstGo" style="width:100%">Verify GSTIN</button>
+    <p style="text-align:center;margin:12px 0 0"><button class="link" id="gstDemo">Fill a sample GSTIN (demo)</button> &nbsp; <button class="link" id="gstBack">Back</button></p>
+    <p class="meta">This app checks the format, state code, PAN type and check digit. It does not call the government GST portal.</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+<script>
+const now = () => Date.now();
+const shops = [
+  {id:1, name:"Royal Cuts", area:"Main Market", km:0.6, wait:0, cat:"barber", lat:23.0811, lng:76.8542},
+  {id:2, name:"Fade Factory", area:"College Road", km:0.9, wait:10, cat:"barber", lat:23.0726, lng:76.8562},
+  {id:3, name:"Glow Unisex Salon", area:"Station Road", km:1.8, wait:0, cat:"salon", lat:23.0876, lng:76.8412},
+  {id:4, name:"Turf Arena", area:"Bypass Road", km:2.6, wait:0, cat:"turf", lat:23.0636, lng:76.8662},
+  {id:5, name:"Brew Bay Cafe", area:"Main Market", km:1.1, wait:0, cat:"cafe", lat:23.0826, lng:76.8592},
+  {id:6, name:"Iron Den Gym", area:"College Road", km:1.5, wait:10, cat:"gym", lat:23.0686, lng:76.8432},
+  {id:7, name:"Suds & Fold Laundry", area:"Main Market", km:0.7, wait:0, cat:"laundry", lat:23.0798, lng:76.8571},
+  {id:8, name:"Xerox Hub", area:"College Road", km:0.4, wait:10, cat:"print", lat:23.0741, lng:76.8553},
+  {id:9, name:"Maa Ka Tiffin", area:"Main Market", km:0.8, wait:0, cat:"mess", lat:23.0805, lng:76.8561},
+  {id:10, name:"Wheel Doctor", area:"Station Road", km:1.4, wait:0, cat:"bike", lat:23.0869, lng:76.8423},
+  {id:11, name:"The Study Nook", area:"College Road", km:1.0, wait:0, cat:"study", lat:23.0731, lng:76.8571}
+];
+let deals = [
+  {id:1, shop:1, svc:"Haircut", price:150, off:35, seats:2, ends:now()+42*60000},
+  {id:2, shop:2, svc:"Haircut + Beard", price:250, off:40, seats:2, ends:now()+18*60000},
+  {id:3, shop:3, svc:"Cleanup + Haircut", price:450, off:30, seats:3, ends:now()+75*60000},
+  {id:4, shop:4, svc:"1 hr turf slot, per player", price:120, off:40, seats:6, ends:now()+55*60000},
+  {id:5, shop:5, svc:"2 coffees + sandwich", price:180, off:30, seats:4, ends:now()+48*60000},
+  {id:6, shop:6, svc:"Day pass", price:150, off:50, seats:3, ends:now()+66*60000},
+  {id:7, shop:7, svc:"Wash + fold, per 5 kg", price:200, off:30, seats:4, ends:now()+80*60000},
+  {id:8, shop:8, svc:"Printouts, 50 pages B/W", price:100, off:35, seats:6, ends:now()+35*60000},
+  {id:9, shop:9, svc:"Veg thali, lunch", price:100, off:25, seats:8, ends:now()+52*60000},
+  {id:10, shop:10, svc:"Bike service + wash", price:400, off:30, seats:2, ends:now()+90*60000},
+  {id:11, shop:11, svc:"Study desk, 3 hrs", price:120, off:40, seats:5, ends:now()+70*60000}
+];
+let nextId = 12, filter = "all", cat = "all", q = "", posted = 0, claims = 0, revenue = 0, friendOn = {}, bookings = [], showed = 0;
+const FRIEND_OFF = 10, COMMISSION = 20;
+const $ = id => document.getElementById(id);
+const shopOf = id => shops.find(s => s.id === id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cats = [["all","All"],["barber","Barber"],["salon","Salon"],["turf","Turf & games"],["cafe","Cafe"],["gym","Gym"],["laundry","Laundry"],["print","Printing & xerox"],["mess","Tiffin & mess"],["bike","Bike repair"],["study","Study cafe & co-working"]];
+const catName = k => (cats.find(c => c[0] === k) || [0, "Other"])[1];
+const catOf = d => d.cat || shopOf(d.shop).cat;
+const quick = {barber:[["Haircut",150],["Haircut + Beard",250],["Beard trim",80]], salon:[["Cleanup + Haircut",450],["Facial",600],["Hair spa",700]], turf:[["1 hr turf slot, per player",120],["Gaming zone, 1 hr",100]], cafe:[["2 coffees + sandwich",180],["Cold coffee",90]], gym:[["Day pass",150],["Trainer session",300]], laundry:[["Wash + fold, per 5 kg",200],["Wash + iron, per 5 kg",260],["Ironing, 10 clothes",80]], print:[["Printouts, 50 pages B/W",100],["Colour print, 10 pages",100],["Spiral binding",60]], mess:[["Veg thali, lunch",100],["Dinner thali",110],["Weekly tiffin plan",650]], bike:[["Bike service + wash",400],["Puncture repair",60],["Chain + brake check",150]], study:[["Study desk, 3 hrs",120],["Day desk pass",250],["Group room, 2 hrs",300]]};
+
+// Tabs
+function show(tab){
+  const c = tab === "c", a = tab === "a";
+  $("customer").classList.toggle("hidden", !c);
+  $("shop").classList.toggle("hidden", tab !== "s"); $("account").classList.toggle("hidden", !a);
+  $("tabC").setAttribute("aria-selected", c);
+  $("tabS").setAttribute("aria-selected", tab === "s"); $("tabA").setAttribute("aria-selected", a);
+  render();
+}
+$("tabC").onclick = () => show("c");
+$("tabS").onclick = () => show("s");
+$("tabA").onclick = () => show("a");
+
+// Filters
+const filters = [["all","All"],["saved","Saved"],["zero","Zero wait"],["near","Within 1 km"],["half","40% off or more"]];
+function renderFilters(){
+  $("filters").innerHTML = filters.map(([k,l]) =>
+    `<button class="chip" data-k="${k}" aria-pressed="${filter===k}">${l}</button>`).join("");
+  $("filters").querySelectorAll(".chip").forEach(b => b.onclick = () => { filter = b.dataset.k; renderFilters(); renderDeals(); });
+  $("fxBtn").textContent = "⚙ Filters & sort" + (filter !== "all" ? " · 1 on" : "");
+}
+
+function waitBadge(w){
+  if(w === 0) return {t:"Zero wait right now", c:"ok"};
+  if(w <= 10) return {t:"About " + w + " min wait", c:"mid"};
+  return {t:"About " + w + " min wait, busy", c:"busy"};
+}
+function fmt(ms){
+  const s = Math.max(0, Math.floor(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+
+function renderDeals(){
+  const live = deals.filter(d => d.ends > now() && d.seats > 0)
+    .filter(d => cat === "all" || catOf(d) === cat)
+    .filter(d => !q || (shopOf(d.shop).name + " " + d.svc + " " + shopOf(d.shop).area + " " + catName(catOf(d))).toLowerCase().includes(q))
+    .filter(d => filter==="near" ? shopOf(d.shop).km <= 1 : filter==="saved" ? favs.has(d.shop) : filter==="zero" ? shopOf(d.shop).wait === 0 : filter==="half" ? d.off >= 40 : true)
+    .sort(sorter());
+  $("deals").innerHTML = live.length ? live.map(d => {
+    const s = shopOf(d.shop), f = !!friendOn[d.id] && d.seats >= 2, eff = d.off + (f ? FRIEND_OFF : 0), pay = Math.round(d.price*(100-eff)/100), w = s.paused ? {t:"Full, offers paused", c:"busy"} : waitBadge(s.wait);
+    return `<article class="deal${s.paused ? " paused" : ""}">
+      <div><h3>${esc(s.name)} <button class="heart" data-fav="${s.id}" aria-pressed="${favs.has(s.id)}" aria-label="Save ${esc(s.name)}">${favs.has(s.id) ? "♥" : "♡"}</button></h3><div class="meta">${esc(d.svc)} · ${s.km} km · ~${eta(s.km)} · ${esc(s.area)}</div><div class="badge ${w.c}">${w.t}</div><div><button class="link" data-info="${s.id}">${stars(s.id)}</button> &nbsp; <a class="link" target="_blank" rel="noopener" href="${share(d, s, pay)}">Share on WhatsApp</a></div></div>
+      <div class="off">${eff}%<br><span style="font-size:.8rem;font-weight:600">off</span></div>
+      <div class="meta">${d.seats} seat${d.seats>1?"s":""} left</div>
+      <div class="price"><s>₹${f ? d.price*2 : d.price}</s> <b style="color:var(--ink)">₹${f ? pay*2 : pay}</b>${f ? " for 2" : ""}</div>
+      ${d.seats >= 2 && !s.paused ? `<label class="friend"><input type="checkbox" data-friend="${d.id}" ${f ? "checked" : ""}> Bring a friend: extra 10% off (takes 2 seats)</label>` : ""}
+      <div class="row"><span class="timer" data-end="${d.ends}">${fmt(d.ends-now())}</span>
+      <button class="btn" data-claim="${d.id}" ${s.paused ? "disabled" : ""}>${s.paused ? "Shop is full" : isGuest() ? "Sign in to book" : f ? "Book 2 seats" : "Book this seat"}</button></div>
+    </article>`;
+  }).join("") : `<div class="empty">${q || cat !== "all" || filter !== "all" ? "Nothing matches. Try another word, category or filter." : "No open offers right now. Shops post new ones when a chair goes empty."}</div>`;
+  $("deals").querySelectorAll("[data-claim]").forEach(b => b.onclick = () => claim(+b.dataset.claim));
+  $("deals").querySelectorAll("[data-friend]").forEach(c => c.onchange = () => { friendOn[+c.dataset.friend] = c.checked; renderDeals(); });
+  $("deals").querySelectorAll("[data-info]").forEach(b => b.onclick = () => openInfo(+b.dataset.info));
+  $("deals").querySelectorAll("[data-fav]").forEach(b => b.onclick = () => toggleFav(+b.dataset.fav));
+}
+
+function claim(id){
+  if(isGuest()){ toast("Sign in with your mobile number or Google to book."); askSignIn(); return; }
+  if((noShows[user.name] || 0) >= 3){ toast("Booking is paused after 3 no-shows. Please contact the shop."); return; }
+  const d = deals.find(x => x.id === id);
+  if(!d || d.seats < 1 || d.ends <= now() || shopOf(d.shop).paused){ toast("That seat was just taken."); return renderDeals(); }
+  const f = !!friendOn[id] && d.seats >= 2, n = f ? 2 : 1, eff = d.off + (f ? FRIEND_OFF : 0);
+  d.seats -= n; claims += n; friendOn[id] = false;
+  let pin; do { pin = String(Math.floor(1000 + Math.random()*9000)); } while(bookings.some(b => b.pin === pin));
+  bookings.push({pin, by:user ? user.name : "Customer", shop:d.shop, svc:d.svc, people:n, amount:Math.round(d.price*(100-eff)/100)*n, status:"booked", at:now(), due:Math.max(d.ends, now() + 15*60000), win:Math.max(d.ends, now() + 15*60000) - now(), deal:d.id, saved:d.price * n - Math.round(d.price * (100 - eff) / 100) * n});
+  const code = pin; lastShop = d.shop; drawQR(code); renderBookings();
+  $("mInfo").textContent = shopOf(d.shop).name + " · " + d.svc + (f ? " · 2 people" : "") + " · arrive by " + hm(Math.max(d.ends, now() + 15*60000));
+  $("mCode").textContent = code;
+  $("modal").classList.add("open");
+  $("mClose").focus();
+  renderDeals(); renderStats();
+}
+$("mClose").onclick = () => $("modal").classList.remove("open");
+
+function drawQR(text){
+  const el = $("qr"); el.innerHTML = "";
+  try {
+    const q = qrcode(0, "M"); q.addData("KHALIKURSI:" + text); q.make();
+    const n = q.getModuleCount(); let p = "";
+    for(let r = 0; r < n; r++) for(let c = 0; c < n; c++) if(q.isDark(r, c)) p += `M${c},${r}h1v1h-1z`;
+    el.innerHTML = `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`;
+  } catch(e) { /* QR library unavailable: PIN still works */ }
+}
+
+// Shop side
+$("sShop").innerHTML = shops.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+$("sCat").innerHTML = cats.slice(1).map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
+function renderQuick(){
+  $("quick").innerHTML = (quick[$("sCat").value] || []).map(([n, p], i) => `<button type="button" class="chip" data-i="${i}">${n} · ₹${p}</button>`).join("");
+  $("quick").querySelectorAll(".chip").forEach(b => b.onclick = () => { const [n, p] = quick[$("sCat").value][+b.dataset.i]; $("sSvc").value = n; $("sPrice").value = p; });
+}
+$("sCat").onchange = renderQuick;
+$("rCat").innerHTML = cats.slice(1).map(([k, l]) => `<option value="${k}">${l}</option>`).join("");
+$("rAdd").onclick = () => {
+  if(isGuest()){ toast("Sign in with your mobile number or Google to add a shop."); askSignIn(); return; }
+  if(role !== "shop"){ toast("Only shop owners can add a shop."); return; }
+  if(!user.gst){ toast("Verify your GST number first."); return; }
+  if(!$("rOwn").checked){ toast("Confirm that you own or manage this shop."); return; }
+  const name = $("rName").value.trim(), area = $("rArea").value.trim(), km = +$("rKm").value;
+  if(!name){ toast("Enter your shop name."); return; }
+  if(!shopPin && (!km || km <= 0)){ toast("Enter the distance in km, like 1.2, or use your GPS."); return; }
+  if(shops.some(s => s.name.toLowerCase() === name.toLowerCase())){ toast("A shop with this name already exists."); return; }
+  const s = {id:Math.max(...shops.map(x => x.id)) + 1, name, area:area || "Nearby", km:0, wait:0, cat:$("rCat").value, owner:user.name, gst:user.gst, ...(shopPin || {lat:here.lat, lng:here.lng + km / (111.32 * Math.cos(here.lat * Math.PI / 180))})};
+  shopPin = null; $("rOwn").checked = false; $("rGps").textContent = "Use my GPS as the shop location"; recalc();
+  shops.push(s);
+  fillShops();
+  $("sShop").value = s.id; syncCrowd(); renderBookings(); renderKill(); renderOwner();
+  $("rName").value = ""; $("rArea").value = "";
+  toast(name + " added. Post your first offer below.");
+};
+function syncCrowd(){ const s = shopOf(+$("sShop").value); $("sCrowd").value = String(s.wait); $("sCat").value = s.cat; renderQuick(); }
+$("sShop").onchange = () => { syncCrowd(); renderBookings(); renderKill(); renderOwner(); }; syncCrowd();
+function renderKill(){
+  const s = shopOf(+$("sShop").value), b = $("kill");
+  $("killCard").classList.toggle("on", !!s.paused);
+  $("killMsg").textContent = s.paused ? s.name + " is paused. Customers see \"Full\" and can't book." : "Walk-ins filled up at " + s.name + "? One tap pauses all its live offers.";
+  b.textContent = s.paused ? "Resume offers" : "Stop: we're full";
+  b.classList.toggle("resume", !!s.paused);
+}
+$("kill").onclick = () => {
+  const s = shopOf(+$("sShop").value);
+  s.paused = !s.paused;
+  if(s.paused){ s.wait = 25; syncCrowd(); }
+  renderKill(); renderDeals();
+  toast(s.paused ? "Offers paused. No new bookings." : "Offers resumed.");
+};
+$("redeem").onclick = redeem;
+$("pin").onkeydown = e => { if(e.key === "Enter") redeem(); };
+function redeem(){
+  const pin = $("pin").value.replace(/\D/g, "").slice(-4);
+  const b = bookings.find(x => x.pin === pin);
+  if(!b){ toast("No booking with that PIN."); return; }
+  if(b.status === "redeemed"){ toast("This booking was already redeemed."); return; }
+  if(b.status === "cancelled"){ toast("This booking was cancelled."); return; }
+  if(b.status === "noshow"){ toast("This booking was marked as a no-show."); return; }
+  if(b.shop !== +$("sShop").value){ toast("That booking is for " + shopOf(b.shop).name + "."); return; }
+  b.status = "redeemed"; revenue += b.amount; showed += b.people;
+  $("pin").value = ""; renderStats(); renderBookings();
+  toast("Redeemed. ₹" + b.amount + " from this customer.");
+}
+function renderBookings(){
+  const id = +$("sShop").value, list = bookings.filter(b => b.shop === id && b.status !== "cancelled");
+  $("bookings").innerHTML = list.length ? list.map(b => `<div class="rule"><span>${esc(b.by || "Customer")} · ${esc(b.svc)} · ${b.people} ${b.people > 1 ? "people" : "person"}</span><b style="color:${b.status === "redeemed" ? "var(--ok)" : b.status === "noshow" ? "var(--red)" : "var(--muted)"}">${b.status === "redeemed" ? "Redeemed ₹" + b.amount : b.status === "noshow" ? "No-show" : "Arrive by " + hm(b.due || now())} ${b.status === "booked" ? `<button class="chip" data-ns="${b.pin}">No-show</button>` : ""}</b></div>`).join("") : `<p class="meta">No bookings yet.</p>`;
+  $("bookings").querySelectorAll("[data-ns]").forEach(x => x.onclick = () => { const b = bookings.find(k => k.pin === x.dataset.ns); if(b) setNoShow(b, false); });
+}
+$("sCrowd").onchange = () => { shopOf(+$("sShop").value).wait = +$("sCrowd").value; renderDeals(); renderSuggest(); toast("Crowd meter updated."); };
+$("post").onclick = () => {
+  const price = +$("sPrice").value;
+  if(!price || price < 10){ toast("Enter the full price in rupees."); return; }
+  if(shopOf(+$("sShop").value).paused){ toast("Offers are paused. Resume them to post a new one."); return; }
+  deals.push({id:nextId++, shop:+$("sShop").value, cat:$("sCat").value, svc:$("sSvc").value.trim() || "Service",
+    price, off:+$("sOff").value, seats:+$("sSeats").value, ends:now()+(+$("sMin").value)*60000});
+  posted++; renderStats(); renderSuggest();
+  toast("Offer posted. Nearby students are being notified.");
+};
+function renderStats(){
+  $("stPosted").textContent = posted; $("stClaims").textContent = claims;
+  $("stRev").textContent = "₹" + revenue.toLocaleString("en-IN");
+  $("stShowed").textContent = showed; renderDash();
+  $("stComm").textContent = "₹" + (showed * COMMISSION).toLocaleString("en-IN");
+}
+// ---- Owner tools: dashboard, repeat offers, no-shows, smart suggestions ----
+const DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], noShows = {};
+const hm = t => { const d = new Date(t); let h = d.getHours(); const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + String(d.getMinutes()).padStart(2, "0") + " " + ap; };
+const hmStr = s => { const [h, m] = s.split(":").map(Number); return hm(new Date(2000, 0, 1, h, m).getTime()); };
+const SLOTS = [["Morning","8–11 AM",8,11],["Midday","11 AM–2 PM",11,14],["Afternoon","2–5 PM",14,17],["Evening","5–8 PM",17,20],["Night","8–11 PM",20,23]];
+const slotOf = ts => { const h = new Date(ts).getHours(); return SLOTS.findIndex(s => h >= s[2] && h < s[3]); };
+function slotData(s){
+  const live = bookings.filter(b => b.shop === s.id && b.status !== "cancelled"), today = SLOTS.map(() => 0);
+  live.forEach(b => { const i = slotOf(b.at || now()); if(i >= 0) today[i] += b.people; });
+  const tot = SLOTS.map((_, i) => 2 + ((s.id * 3 + i * 5) % 7) + today[i] * 2), mx = Math.max(...tot);
+  return {tot, mx, best:tot.indexOf(mx), weak:tot.indexOf(Math.min(...tot)), live};
+}
+function renderDash(){
+  const s = shopOf(+$("sShop").value); if(!s || !$("dash")) return;
+  const d = slotData(s), mine = bookings.filter(b => b.shop === s.id);
+  $("dName").textContent = s.name;
+  $("dFilled").textContent = d.live.filter(b => b.status !== "noshow").reduce((t, b) => t + b.people, 0);
+  $("dEarned").textContent = "₹" + mine.filter(b => b.status === "redeemed").reduce((t, b) => t + b.amount, 0).toLocaleString("en-IN");
+  $("dMiss").textContent = mine.filter(b => b.status === "noshow").reduce((t, b) => t + b.people, 0);
+  $("dBest").textContent = SLOTS[d.best][0]; $("dBestR").textContent = "best time · " + SLOTS[d.best][1];
+  $("dBars").innerHTML = d.tot.map((v, i) => `<div class="bar${i === d.best ? " best" : ""}"><i style="height:${Math.max(8, Math.round(v / d.mx * 80))}px"></i><span>${SLOTS[i][0]}</span></div>`).join("");
+}
+let rules = [
+  {id:1, shop:1, days:[2,3], from:"11:00", to:"15:00", svc:"Haircut", price:150, off:35, seats:4, cat:"barber", on:true, last:""},
+  {id:2, shop:1, days:[4], from:"14:00", to:"17:00", svc:"Haircut + Beard", price:250, off:30, seats:3, cat:"barber", on:true, last:""},
+  {id:3, shop:1, days:[1], from:"12:00", to:"16:00", svc:"Beard trim", price:80, off:40, seats:2, cat:"barber", on:true, last:""}
+], nextRule = 4;
+const dayLabel = d => d.length === 5 ? "Every weekday" : d.length < 3 ? d.map(x => DAYN[x]).join(" & ") : DAYN[d[0]] + " to " + DAYN[d[d.length - 1]];
+function renderRules(){
+  const s = shopOf(+$("sShop").value); if(!s) return;
+  const mine = rules.filter(r => r.shop === s.id);
+  $("rules").innerHTML = mine.length ? mine.map(r => `<div class="rule"><span><b>${dayLabel(r.days)}, ${hmStr(r.from)} to ${hmStr(r.to)}</b><br><span class="meta">${esc(r.svc)} · ${r.off}% off · ${r.seats} seat${r.seats > 1 ? "s" : ""}${r.on ? "" : " · paused"}</span></span><span><button class="chip" data-rt="${r.id}">Post now</button> <button class="chip" data-rp="${r.id}">${r.on ? "Pause" : "Resume"}</button> <button class="chip" data-rd="${r.id}">Delete</button></span></div>`).join("") : `<p class="meta">No repeat offers yet for ${esc(s.name)}. Add one below.</p>`;
+  $("rules").querySelectorAll("[data-rt]").forEach(b => b.onclick = () => postRule(rules.find(r => r.id === +b.dataset.rt), true));
+  $("rules").querySelectorAll("[data-rp]").forEach(b => b.onclick = () => { const r = rules.find(x => x.id === +b.dataset.rp); r.on = !r.on; renderRules(); });
+  $("rules").querySelectorAll("[data-rd]").forEach(b => b.onclick = () => { rules = rules.filter(x => x.id !== +b.dataset.rd); renderRules(); });
+}
+function postRule(r, manual){
+  const s = shopOf(r.shop);
+  if(s.paused){ if(manual) toast("Offers are paused. Resume them first."); return; }
+  const [th, tm] = r.to.split(":").map(Number), end = new Date(); end.setHours(th, tm, 0, 0);
+  const ends = manual ? now() + 60*60000 : end.getTime();
+  if(ends <= now()) return;
+  deals.push({id:nextId++, shop:r.shop, cat:r.cat, svc:r.svc, price:r.price, off:r.off, seats:r.seats, ends});
+  posted++; r.last = new Date().toDateString(); renderStats(); renderDeals(); renderSuggest();
+  toast(manual ? "Repeat offer posted now." : s.name + ": " + r.svc + " is now live.");
+}
+function runRules(){
+  const t = new Date(), mins = t.getHours() * 60 + t.getMinutes(), today = t.toDateString();
+  rules.forEach(r => {
+    if(!r.on || r.last === today || !r.days.includes(t.getDay())) return;
+    const [fh, fm] = r.from.split(":").map(Number), [th, tm] = r.to.split(":").map(Number);
+    if(mins >= fh * 60 + fm - 30 && mins < th * 60 + tm) postRule(r, false);
+  });
+}
+$("rpAdd").onclick = () => {
+  const price = +$("sPrice").value, from = $("rpFrom").value, to = $("rpTo").value;
+  if(!price || price < 10){ toast("Enter the full price in the offer form above."); return; }
+  if(!from || !to || to <= from){ toast("Pick a start time before the end time."); return; }
+  rules.push({id:nextRule++, shop:+$("sShop").value, days:$("rpDays").value.split(",").map(Number), from, to, svc:$("sSvc").value.trim() || "Service", price, off:+$("rpOff").value, seats:+$("sSeats").value, cat:$("sCat").value, on:true, last:""});
+  renderRules(); runRules(); toast("Repeat offer saved. It goes live by itself.");
+};
+function setNoShow(b, auto){
+  if(b.status !== "booked") return;
+  b.status = "noshow"; noShows[b.by] = (noShows[b.by] || 0) + 1;
+  if(user && b.by === user.name) toast("You missed your booking at " + shopOf(b.shop).name + ". " + (noShows[b.by] >= 3 ? "Booking is paused after 3 no-shows." : noShows[b.by] === 2 ? "One more miss and booking is paused." : "Please cancel next time if plans change."));
+  else if(!auto) toast("Marked as a no-show. The customer gets a warning.");
+  renderStats(); renderBookings(); if(!$("account").classList.contains("hidden")) renderAccount();
+}
+function checkBookings(){
+  bookings.forEach(b => {
+    if(b.status !== "booked" || !b.due) return;
+    const left = b.due - now();
+    if(left <= 0) setNoShow(b, true);
+    else if(!b.reminded && left <= Math.min(10*60000, b.win / 2)){
+      b.reminded = true;
+      if(user && b.by === user.name) toast("Reminder: reach " + shopOf(b.shop).name + " by " + hm(b.due) + ". Cancel if you can't make it.");
+    }
+  });
+}
+let sug = null;
+function renderSuggest(){
+  const s = shopOf(+$("sShop").value), el = $("suggest"); if(!s || !el) return;
+  const open = deals.filter(d => d.shop === s.id && d.ends > now() && d.seats > 0).reduce((t, d) => t + d.seats, 0);
+  if(s.paused || s.wait >= 25){ el.innerHTML = `<b>💡 Suggestion: skip discounts for now</b><div class="meta">${esc(s.name)} looks packed. Walk-ins will fill the chairs.</div>`; return; }
+  if(open >= 4){ el.innerHTML = `<b>💡 Suggestion: wait a bit</b><div class="meta">You already have ${open} seats open in live offers. See how they go first.</div>`; return; }
+  let off = 40, seats = 3, min = 60, why = "Your shop is empty right now, so a bigger discount fills chairs fast.";
+  if(s.wait > 0){ off = 20; seats = 2; min = 30; why = "A few people are in, so a small, short offer is enough."; }
+  const d = slotData(s), si = slotOf(now());
+  if(si >= 0 && si === d.weak){ off = Math.min(50, off + 10); why += " This is usually a quiet time of day too."; }
+  else if(si >= 0 && si === d.best){ off = Math.max(20, off - 10); why += " This is usually your busy time, so a lighter discount works."; }
+  el.innerHTML = `<b>💡 Suggested: ${off}% off · ${seats} seat${seats > 1 ? "s" : ""} · ${min} min</b><div class="meta">${why}</div><button type="button" class="chip" id="useSug">Use this suggestion</button>`;
+  $("useSug").onclick = () => { $("sOff").value = String(off); $("sSeats").value = String(seats); $("sMin").value = String(min); toast("Filled in. Review it and post."); };
+}
+function renderOwner(){ renderDash(); renderRules(); renderSuggest(); }
+
+let tt;
+function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2600); }
+function renderCats(){
+  $("cats").innerHTML = cats.map(([k, l]) => `<button class="chip" data-c="${k}" aria-pressed="${cat === k}">${l}</button>`).join("");
+  $("cats").querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.c; renderCats(); renderDeals(); });
+}
+$("search").oninput = e => { q = e.target.value.trim().toLowerCase(); renderDeals(); };
+const reviews = {
+  1:[{n:"Aarav",r:5,t:"Clean fade and no waiting. Worth it.",v:true},{n:"Rohan",r:4,t:"Good work, a bit pricey at full rate.",v:true},{n:"Kabir",r:5,t:"Booked through the app and walked right in.",v:true}],
+  2:[{n:"Imran",r:4,t:"Beard trim was sharp. Gets crowded after 5.",v:true},{n:"Dev",r:3,t:"Fine, but the wait was longer than shown.",v:false}],
+  3:[{n:"Ananya",r:5,t:"Cleanup was great and the staff were polite.",v:true},{n:"Priya",r:4,t:"Clean place and good value on the offer.",v:true}],
+  4:[{n:"Yash",r:5,t:"Good turf, and splitting it with 6 friends was cheap.",v:true},{n:"Sam",r:4,t:"Lights were fine at night.",v:true}],
+  5:[{n:"Meera",r:5,t:"Great cold coffee and quiet in the afternoon.",v:true}]
+};
+let lastShop = 0, infoShop = 0;
+const avg = id => { const l = reviews[id] || []; return l.length ? l.reduce((a, x) => a + x.r, 0) / l.length : 0; };
+const stars = id => { const l = reviews[id] || []; return (l.length ? "\u2605 " + avg(id).toFixed(1) + " (" + l.length + ")" : "No reviews yet") + " \u00b7 Map & reviews"; };
+function openInfo(id){
+  infoShop = id; const s = shopOf(id);
+  $("iTitle").textContent = s.name;
+  $("iMeta").textContent = catName(s.cat) + " \u00b7 " + s.area + " \u00b7 " + s.km + " km from you" + (s.gst ? " · GST verified" : "");
+  const x = Math.min(s.km, 3) / 3 * 210 + 60, anc = x > 200 ? "end" : "middle";
+  $("iMap").innerHTML = `<svg viewBox="0 0 300 120" role="img" aria-label="Distance from you to ${esc(s.name)}: ${s.km} km"><rect width="300" height="120" rx="8" fill="var(--bg)" stroke="var(--line)"/><path d="M60 60 L${x} 60" stroke="var(--muted)" stroke-dasharray="4 4"/><circle cx="60" cy="60" r="8" fill="var(--blue)"/><text x="60" y="88" text-anchor="middle" font-size="11" fill="var(--ink)">You</text><circle cx="${x}" cy="60" r="9" fill="var(--red)"/><text x="${x}" y="40" text-anchor="${anc}" font-size="11" fill="var(--ink)">${esc(s.name)}</text></svg>`;
+  const qy = encodeURIComponent(s.name + " " + s.area);
+  $("iDir").href = "https://www.google.com/maps/dir/?api=1&destination=" + qy + (here.gps ? "&origin=" + here.lat + "," + here.lng : "");
+  $("iGoogle").href = "https://www.google.com/maps/search/?api=1&query=" + qy;
+  renderRevs(); $("info").classList.add("open"); $("iClose").focus();
+}
+function renderRevs(){
+  const l = reviews[infoShop] || [];
+  $("iRevs").innerHTML = l.length ? l.map(x => `<div class="rule"><span><b>${"\u2605".repeat(x.r)}</b> ${esc(x.t)}<br><span class="meta">${esc(x.n)}${x.v ? " \u00b7 Verified visit" : " \u00b7 Not verified"}</span></span></div>`).join("") : `<p class="meta">No reviews yet. Be the first to review after your visit.</p>`;
+}
+$("vSend").onclick = () => {
+  const t = $("vText").value.trim();
+  if(!t){ toast("Write a short review first."); return; }
+  const v = bookings.some(b => b.shop === infoShop && b.status === "redeemed");
+  (reviews[infoShop] = reviews[infoShop] || []).unshift({n:user ? user.name : "You", r:+$("vStar").value, t, v});
+  $("vText").value = ""; renderRevs(); renderDeals();
+  toast(v ? "Review posted as a verified visit." : "Review posted. It shows as not verified until you redeem a booking.");
+};
+$("iClose").onclick = () => $("info").classList.remove("open");
+$("mMap").onclick = () => openInfo(lastShop);
+let user = null, otp = "", phone = "", role = "";
+function renderWho(){
+  const w = $("who");
+  if(!user){ w.textContent = ""; return; }
+  w.innerHTML = `Signed in as <b>${esc(user.name)}</b> \u00b7 ${esc(user.via)} ${role ? "· " + (role === "shop" ? "Shop owner" : "Customer") + " " : ""}<button class="chip" id="swRole">Switch role</button> <button class="chip" id="logout">Log out</button>`;
+  $("logout").onclick = logout;
+  $("swRole").onclick = () => { $("rlName").textContent = user.name; $("rlAv").textContent = (String(user.name).trim()[0] || "K").toUpperCase(); $("roleModal").classList.add("open"); };
+}
+function signIn(name, via){
+  user = {name, via}; otp = "";
+  $("login").classList.remove("open"); renderWho(); renderDeals();
+  toast("Welcome, " + name + ".");
+  $("rlName").textContent = name; $("rlAv").textContent = (String(name).trim()[0] || "K").toUpperCase(); if(!role) $("roleModal").classList.add("open");
+}
+function logout(){
+  user = null; role = ""; otp = ""; renderWho(); $("tabs").classList.add("hidden"); $("roleModal").classList.remove("open");
+  ["lPhone", "lOtp", "lEmail"].forEach(i => $(i).value = "");
+  $("otpBox").classList.add("hidden"); $("gBox").classList.add("hidden");
+  $("login").classList.add("open"); $("lName").focus();
+}
+$("lSend").onclick = () => {
+  const p = $("lPhone").value.replace(/\D/g, "").slice(-10);
+  if(!/^[6-9]\d{9}$/.test(p)){ toast("Enter a 10-digit Indian mobile number."); return; }
+  phone = p; otp = String(Math.floor(1000 + Math.random() * 9000));
+  $("otpBox").classList.remove("hidden");
+  $("otpHint").textContent = "Demo OTP: " + otp + ". A real app would send this by SMS to +91 " + p.slice(0, 5) + " " + p.slice(5) + ".";
+  $("lOtp").focus();
+};
+$("lVerify").onclick = () => {
+  if(!otp || $("lOtp").value.trim() !== otp){ toast("That OTP is wrong. Check it and try again."); return; }
+  signIn($("lName").value.trim() || "User " + phone.slice(-4), "mobile +91 " + phone.slice(0, 2) + "xxxxxx" + phone.slice(-2));
+};
+$("lGoogle").onclick = () => { $("gBox").classList.toggle("hidden"); $("lEmail").focus(); };
+$("lGo").onclick = () => {
+  const e = $("lEmail").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ toast("Enter a valid Google email."); return; }
+  signIn($("lName").value.trim() || e.split("@")[0], "Google");
+};
+$("lGuest").onclick = () => signIn("Guest", "guest");
+const CAMPUS = {lat:23.0776, lng:76.8512};
+let here = {lat:23.0188, lng:76.7222, gps:false}, shopPin = null;
+const areaList = [["VIT Bhopal", 23.0776, 76.8512], ["Kothri Kalan", 23.0830, 76.8560], ["Ashta", 23.0188, 76.7222], ["Sehore", 23.2000, 77.0833]];
+const dist = (a, b) => {
+  const R = 6371, t = x => x * Math.PI / 180, dl = t(b.lat - a.lat), dg = t(b.lng - a.lng);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(t(a.lat)) * Math.cos(t(b.lat)) * Math.sin(dg / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+function recalc(){ shops.forEach(s => { if(!s.owner && s.off){ s.lat = here.lat + s.off.lat; s.lng = here.lng + s.off.lng; } if(s.lat !== undefined) s.km = Math.max(0.1, Math.round(dist(here, s) * 10) / 10); }); }
+shops.forEach(s => { if(!s.owner){ s.off = {lat:s.lat - CAMPUS.lat, lng:s.lng - CAMPUS.lng}; s.base = s.area; s.area = s.base + ", Ashta"; } });
+recalc();
+const eta = km => km <= 1.5 ? Math.max(1, Math.round(km / 5 * 60)) + " min walk" : Math.max(2, Math.round(km / 20 * 60)) + " min by bike";
+function setHere(lat, lng, name, sub, gps){
+  here = {lat, lng, gps:!!gps}; recalc();
+  if(gps) shops.forEach(s => { if(!s.owner) s.area = s.base + ", near you"; });
+  $("locName").textContent = name; $("locSub").textContent = sub;
+  renderDeals();
+}
+$("areas").innerHTML = areaList.map((a, i) => `<button class="chip" data-a="${i}">${a[0]}</button>`).join("");
+$("areas").querySelectorAll(".chip").forEach(b => b.onclick = () => {
+  const a = areaList[+b.dataset.a];
+  setHere(a[1], a[2], a[0], "Chosen area", false); setArea(a[0]);
+  $("locModal").classList.remove("open");
+});
+$("locBtn").onclick = () => { $("gpsStatus").textContent = ""; $("locModal").classList.add("open"); $("gpsBtn").focus(); };
+$("gClose").onclick = () => $("locModal").classList.remove("open");
+function setArea(name){
+  name = String(name).trim(); if(!name) return;
+  shops.forEach(s => { if(!s.owner) s.area = s.base + ", " + name; });
+  $("locName").textContent = name; $("locSub").textContent = "Your area. Sample shops are placed around it.";
+  renderDeals(); $("locModal").classList.remove("open"); toast("Showing offers near " + name + ".");
+}
+$("areaGo").onclick = () => setArea($("areaIn").value);
+$("areaIn").onkeydown = e => { if(e.key === "Enter") setArea($("areaIn").value); };
+function useGps(){
+  const st = $("gpsStatus");
+  if(!navigator.geolocation){ st.textContent = "GPS is not available here. Pick an area instead."; return; }
+  st.textContent = "Finding your location...";
+  navigator.geolocation.getCurrentPosition(p => {
+    setHere(p.coords.latitude, p.coords.longitude, "Your current location", "GPS, accurate to about " + Math.round(p.coords.accuracy) + " m", true);
+    $("locModal").classList.remove("open");
+    toast("Showing the closest seats to you.");
+  }, err => {
+    st.textContent = err.code === 1 ? "Location permission was denied. Allow it in your browser settings, or pick an area." : "Could not get your location. Pick an area instead.";
+  }, {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
+}
+$("gpsBtn").onclick = useGps;
+$("rGps").onclick = () => {
+  if(!navigator.geolocation){ toast("GPS is not available here. Enter the distance instead."); return; }
+  navigator.geolocation.getCurrentPosition(p => {
+    shopPin = {lat:p.coords.latitude, lng:p.coords.longitude};
+    $("rGps").textContent = "Shop location saved from GPS"; toast("Shop location saved.");
+  }, () => toast("Could not read GPS. Enter the distance instead."), {enableHighAccuracy:true, timeout:10000});
+};
+recalc();
+const favs = new Set();
+let alertPrefs = {days:"weekdays", slot:"any", km:2, cat:"all"};
+const share = (d, s, pay) => "https://wa.me/?text=" + encodeURIComponent(s.name + ": " + d.svc + " for ₹" + pay + " (" + d.off + "% off). Only " + d.seats + " seat(s) left on Khali Kursi. Come with me!");
+function sorter(){
+  const k = $("sort").value, km = d => shopOf(d.shop).km;
+  return k === "off" ? (a, b) => b.off - a.off : k === "end" ? (a, b) => a.ends - b.ends : k === "rate" ? (a, b) => avg(b.shop) - avg(a.shop) : k === "price" ? (a, b) => a.price * (100 - a.off) - b.price * (100 - b.off) : (a, b) => km(a) - km(b);
+}
+$("sort").onchange = () => renderDeals();
+function toggleFav(id){
+  if(favs.has(id)) favs.delete(id); else favs.add(id);
+  renderDeals(); renderAccount();
+  toast(favs.has(id) ? "Saved to your shops." : "Removed from saved shops.");
+}
+function showTicket(b){
+  lastShop = b.shop;
+  $("mInfo").textContent = shopOf(b.shop).name + " · " + b.svc + (b.people > 1 ? " · " + b.people + " people" : "");
+  $("mCode").textContent = b.pin; drawQR(b.pin);
+  $("modal").classList.add("open"); $("mClose").focus();
+}
+function cancelBooking(pin){
+  const b = bookings.find(x => x.pin === pin);
+  if(!b || b.status !== "booked") return;
+  b.status = "cancelled";
+  const dl = deals.find(x => x.id === b.deal); if(dl) dl.seats += b.people;
+  claims -= b.people;
+  renderAccount(); renderDeals(); renderStats();
+  toast("Booking cancelled. The seat is open again.");
+}
+function matchAlerts(){
+  return deals.filter(d => d.ends > now() && d.seats > 0 && !shopOf(d.shop).paused && shopOf(d.shop).km <= alertPrefs.km && (alertPrefs.cat === "all" || catOf(d) === alertPrefs.cat)).sort((a, b) => b.off - a.off);
+}
+$("aCat").innerHTML = cats.map(([k, l]) => `<option value="${k}">${k === "all" ? "Anything" : l}</option>`).join("");
+[["aDays", "days"], ["aSlot", "slot"], ["aKm", "km"], ["aCat", "cat"]].forEach(([id, k]) => $(id).onchange = () => { alertPrefs[k] = k === "km" ? +$(id).value : $(id).value; renderAccount(); });
+$("aTest").onclick = () => {
+  const m = matchAlerts()[0];
+  toast(m ? "Alert: " + shopOf(m.shop).name + " has " + m.off + "% off, " + shopOf(m.shop).km + " km away." : "No offers match your free window right now.");
+};
+function renderAccount(){
+  const me = user ? user.name : "Customer", mine = bookings.filter(b => b.by === me), done = mine.filter(b => b.status === "redeemed");
+  $("aSaved").textContent = "₹" + done.reduce((t, b) => t + (b.saved || 0), 0).toLocaleString("en-IN");
+  $("aVisits").textContent = done.length; $("aStamp").textContent = (done.length % 5) + "/5";
+  $("aBookings").innerHTML = mine.length ? mine.slice().reverse().map(b => `<div class="rule"><span>${esc(shopOf(b.shop).name)} · ${esc(b.svc)} · ${b.people} ${b.people > 1 ? "people" : "person"}<br><span class="meta">${b.status === "booked" ? "Arrive by " + hm(b.due) + ". We will remind you." : b.status === "redeemed" ? "Redeemed, saved ₹" + (b.saved || 0) : b.status === "noshow" ? "Missed. Cancel next time if plans change." : "Cancelled"}</span></span><span>${b.status === "booked" ? `<button class="chip" data-show="${b.pin}">Show QR</button> <button class="chip" data-cancel="${b.pin}">Cancel</button>` : ""}</span></div>`).join("") : `<p class="meta">No bookings yet. Book a seat from the deals tab.</p>`;
+  $("aBookings").querySelectorAll("[data-show]").forEach(x => x.onclick = () => showTicket(bookings.find(b => b.pin === x.dataset.show)));
+  $("aBookings").querySelectorAll("[data-cancel]").forEach(x => x.onclick = () => cancelBooking(x.dataset.cancel));
+  $("aFavs").innerHTML = favs.size ? [...favs].map(id => `<div class="rule"><span>${esc(shopOf(id).name)} · ${catName(shopOf(id).cat)} · ${shopOf(id).km} km</span><button class="chip" data-unfav="${id}">Remove</button></div>`).join("") : `<p class="meta">Tap the heart on a shop to save it.</p>`;
+  $("aFavs").querySelectorAll("[data-unfav]").forEach(x => x.onclick = () => toggleFav(+x.dataset.unfav));
+  const dn = {weekdays:"weekdays", weekends:"weekends", all:"every day"}, sl = {any:"any time", "11-15":"11 AM to 3 PM", "15-18":"3 PM to 6 PM", "18-21":"6 PM to 9 PM"};
+  $("aSum").textContent = "Alerts on " + dn[alertPrefs.days] + ", " + sl[alertPrefs.slot] + ", within " + (alertPrefs.km >= 30 ? "any distance" : alertPrefs.km + " km") + ", " + (alertPrefs.cat === "all" ? "all categories" : catName(alertPrefs.cat)) + ".";
+  const ms = matchAlerts().slice(0, 3);
+  $("aMatch").innerHTML = ms.length ? "<h4>Matching right now</h4>" + ms.map(d => `<div class="rule"><span>${esc(shopOf(d.shop).name)} · ${esc(d.svc)}</span><b>${d.off}% off</b></div>`).join("") : `<p class="meta">Nothing matches right now. We will alert you when something does.</p>`;
+}
+function setRole(r){
+  role = r; $("roleModal").classList.remove("open");
+  $("tabS").classList.add("hidden");
+  $("tabs").classList.toggle("hidden", r === "shop");
+  fillShops(); if(r === "shop") showGst(); show(r === "shop" ? "s" : "c"); renderWho();
+  if(r === "customer"){ $("gpsStatus").textContent = ""; $("locModal").classList.add("open"); $("gpsBtn").focus(); }
+}
+$("roleDeal").onclick = () => setRole("customer");
+$("roleOut").onclick = logout;
+$("roleShop").onclick = () => {
+  if(isGuest()){ toast("Sign in with your mobile number or Google to run a shop."); $("roleModal").classList.remove("open"); askSignIn(); return; }
+  if(!user.gst){ $("gstMsg").textContent = ""; $("gstModal").classList.add("open"); $("gstIn").focus(); return; }
+  setRole("shop");
+};
+const GCH = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ", gstOwners = {};
+const gstStates = {1:"Jammu and Kashmir", 2:"Himachal Pradesh", 3:"Punjab", 6:"Haryana", 7:"Delhi", 8:"Rajasthan", 9:"Uttar Pradesh", 10:"Bihar", 19:"West Bengal", 23:"Madhya Pradesh", 24:"Gujarat", 27:"Maharashtra", 29:"Karnataka", 33:"Tamil Nadu", 36:"Telangana"};
+const gstTypes = {P:"Individual", C:"Company", H:"HUF", F:"Firm", A:"Association", T:"Trust", B:"Body of individuals", L:"Local authority", J:"Juridical person", G:"Government"};
+function gstCheck(base){
+  let sum = 0;
+  for(let i = 0; i < 14; i++){ const v = GCH.indexOf(base[i]) * (i % 2 ? 2 : 1); sum += Math.floor(v / 36) + (v % 36); }
+  return GCH[(36 - sum % 36) % 36];
+}
+function gstVerify(g){
+  if(!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(g)) return {ok:false, msg:"A GSTIN has 15 characters, like 23ABCPE1234F1Z5. Check each character."};
+  const sc = +g.slice(0, 2);
+  if(!((sc >= 1 && sc <= 38) || sc === 97 || sc === 99)) return {ok:false, msg:"The first two digits are not a valid state code."};
+  if(!gstTypes[g[5]]) return {ok:false, msg:"The PAN inside this GSTIN has an invalid holder type."};
+  if(gstCheck(g) !== g[14]) return {ok:false, msg:"The last character does not match. One character is probably wrong."};
+  return {ok:true, state:gstStates[sc] || "State code " + g.slice(0, 2), pan:g.slice(2, 12), type:gstTypes[g[5]]};
+}
+$("gstDemo").onclick = () => { const b = "23ABCPE" + String(Math.floor(1000 + Math.random() * 9000)) + "F1Z"; $("gstIn").value = b + gstCheck(b); $("gstMsg").textContent = ""; };
+$("gstBack").onclick = () => $("gstModal").classList.remove("open");
+$("gstGo").onclick = () => {
+  const g = $("gstIn").value.replace(/\s/g, "").toUpperCase(), m = $("gstMsg"), r = gstVerify(g);
+  m.style.color = "var(--red)";
+  if(!r.ok){ m.textContent = r.msg; return; }
+  if(gstOwners[g] && gstOwners[g] !== user.name){ m.textContent = "This GSTIN is already registered to another account."; return; }
+  gstOwners[g] = user.name; user.gst = g; user.gstInfo = r;
+  $("gstModal").classList.remove("open");
+  toast("GSTIN verified: " + r.type + ", " + r.state + ".");
+  setRole("shop");
+};
+shops.forEach(s => { if(!s.owner) s.gst = "demo"; });
+function showGst(){
+  const i = user.gstInfo;
+  $("gstLine").textContent = "GST verified: " + user.gst + " (" + i.state + ")";
+  $("gstState").textContent = "Verified: " + i.type + " · " + i.state + " · PAN " + i.pan;
+  $("gstIn2").value = user.gst; $("gstMsg2").textContent = "";
+}
+$("gstDemo2").onclick = () => {
+  const b = "23ABCPE" + String(Math.floor(1000 + Math.random() * 9000)) + "F1Z";
+  $("gstIn2").value = b + gstCheck(b); $("gstMsg2").textContent = "";
+};
+$("gstGo2").onclick = () => {
+  if(!user) return;
+  const g = $("gstIn2").value.replace(/\s/g, "").toUpperCase(), m = $("gstMsg2"), r = gstVerify(g);
+  m.style.color = "var(--red)";
+  if(!r.ok){ m.textContent = r.msg; return; }
+  if(gstOwners[g] && gstOwners[g] !== user.name){ m.textContent = "This GSTIN is already registered to another account."; return; }
+  if(user.gst) delete gstOwners[user.gst];
+  gstOwners[g] = user.name; user.gst = g; user.gstInfo = r;
+  shops.forEach(s => { if(s.owner === user.name) s.gst = g; });
+  showGst(); m.style.color = "var(--ok)"; m.textContent = "GSTIN saved and verified.";
+  toast("GSTIN verified.");
+};
+function fillShops(){
+  const me = user ? user.name : "";
+  $("sShop").innerHTML = shops.filter(s => !s.owner || s.owner === me).map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  syncCrowd(); renderBookings(); renderKill(); renderOwner();
+}
+const isGuest = () => !user || user.via === "guest";
+function askSignIn(){ $("login").classList.add("open"); $("lName").focus(); }
+function render(){ renderCats(); renderFilters(); renderDeals(); renderStats(); renderBookings(); renderKill(); renderAccount(); }
+render();
+
+// Live countdown; drop expired offers
+setInterval(() => {
+  let expired = false;
+  document.querySelectorAll(".timer").forEach(el => {
+    const left = +el.dataset.end - now();
+    if(left <= 0) expired = true;
+    el.textContent = fmt(left);
+    el.classList.toggle("low", left < 5*60000);
+  });
+  if(expired) renderDeals();
+  checkBookings();
+}, 1000);
+runRules(); setInterval(runRules, 30000); renderOwner();
+document.querySelectorAll(".card.fold").forEach(c => {
+  const h = c.querySelector("h2"), sync = () => h.setAttribute("aria-expanded", !c.classList.contains("closed")), tg = () => { c.classList.toggle("closed"); sync(); };
+  h.tabIndex = 0; h.setAttribute("role", "button"); sync(); h.onclick = tg;
+  h.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tg(); } };
+});
+document.addEventListener("keydown", e => { if(e.key === "Escape") ["modal", "info", "locModal", "gstModal"].forEach(id => $(id).classList.remove("open")); });
+$("fxBtn").onclick = () => { const closed = $("customer").classList.toggle("fx-closed"); $("fxBtn").setAttribute("aria-expanded", !closed); };
+</script>
+</body>
+</html>

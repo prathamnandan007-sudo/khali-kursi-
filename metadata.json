@@ -1,0 +1,6 @@
+{
+  "name": "Khali Kursi",
+  "description": "Hyper-local marketplace filling empty weekday slots at local barbers, salons, turf grounds, cafes, and neighborhood services at limited-time discounts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

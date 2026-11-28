@@ -1,0 +1,4553 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Khali Kursi — Empty chairs, filled at a discount</title>
+    <meta
+      name="description"
+      content="Hyper-local marketplace filling empty weekday slots at local barbers, salons, turf grounds, cafes, and neighborhood services at limited-time discounts."
+    />
+    <meta property="og:title" content="Khali Kursi — Empty chairs, filled at a discount" />
+    <meta
+      property="og:description"
+      content="Hyper-local marketplace filling empty weekday slots at local barbers, salons, turf grounds, cafes, and neighborhood services at limited-time discounts."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <style>
+      :root {
+        --bg: #f6f6f3;
+        --surface: #ffffff;
+        --surface-subtle: #f0f0eb;
+        --ink: #111827;
+        --muted: #525c6e;
+        --border: #e3e3dc;
+        --border-strong: #c9cac1;
+
+        --barber-red: #c82333;
+        --barber-blue: #1a4b9c;
+
+        --accent: #1a4b9c;
+        --accent-hover: #143c7e;
+        --accent-soft: #eef4fc;
+        --accent-border: #bfd4f2;
+        --accent-text: #163f85;
+
+        --green: #157f4b;
+        --green-hover: #11663c;
+        --green-soft: #ecf8f1;
+        --green-border: #b6e3c9;
+        --green-text: #12663c;
+
+        --amber-soft: #fef7e6;
+        --amber-border: #f3d58d;
+        --amber-text: #945d00;
+
+        --red: #c82333;
+        --red-hover: #a71b29;
+        --red-soft: #fdf0f1;
+        --red-border: #f4bec3;
+        --red-text: #a51c29;
+
+        --partner-bg: #111827;
+        --partner-border: #253046;
+        --partner-ink: #f8fafc;
+        --partner-muted: #cbd5e1;
+
+        --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.05);
+        --shadow-md: 0 10px 28px rgba(17, 24, 39, 0.08);
+        --shadow-lg: 0 22px 50px rgba(17, 24, 39, 0.16);
+
+        --radius-card: 16px;
+        --radius-control: 10px;
+        --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+
+      [data-theme='dark'] {
+        --bg: #0c1018;
+        --surface: #141a24;
+        --surface-subtle: #1c2432;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #253042;
+        --border-strong: #37465e;
+
+        --barber-red: #f0525e;
+        --barber-blue: #60a5fa;
+
+        --accent: #3b82f6;
+        --accent-hover: #60a5fa;
+        --accent-soft: #17243a;
+        --accent-border: #264373;
+        --accent-text: #93c5fd;
+
+        --green: #22c55e;
+        --green-hover: #4ade80;
+        --green-soft: #112a1e;
+        --green-border: #1e5237;
+        --green-text: #86efac;
+
+        --amber-soft: #2b210e;
+        --amber-border: #594114;
+        --amber-text: #fcd34d;
+
+        --red: #e54856;
+        --red-hover: #f26370;
+        --red-soft: #2c1418;
+        --red-border: #5e222b;
+        --red-text: #fca5a5;
+
+        --partner-bg: #182130;
+        --partner-border: #2d3b52;
+        --partner-ink: #f8fafc;
+        --partner-muted: #cbd5e1;
+
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+        --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+        color-scheme: dark;
+      }
+
+      body[data-role='shop'] {
+        --accent: #c82333;
+        --accent-hover: #a71b29;
+        --accent-soft: #fdf0f1;
+        --accent-border: #f4bec3;
+        --accent-text: #a51c29;
+      }
+
+      [data-theme='dark'] body[data-role='shop'],
+      [data-theme='dark'][data-role='shop'] {
+        --accent: #e54856;
+        --accent-hover: #f26370;
+        --accent-soft: #2c1418;
+        --accent-border: #5e222b;
+        --accent-text: #fca5a5;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      [data-theme='dark'] body {
+        letter-spacing: 0.008em;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+
+      button,
+      input,
+      select,
+      a,
+      label {
+        font-family: inherit;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* Signature Barber-Pole Stripe */
+      .barber-pole {
+        height: 10px;
+        width: 100%;
+        background: repeating-linear-gradient(
+          -55deg,
+          #c82333 0px,
+          #c82333 14px,
+          #ffffff 14px,
+          #ffffff 26px,
+          #1a4b9c 26px,
+          #1a4b9c 40px,
+          #ffffff 40px,
+          #ffffff 52px
+        );
+        border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+      }
+
+      /* Top Header (Clean 3-Zone Contract) */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand-lockup {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--ink);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      [data-theme='dark'] .brand-mark {
+        background: #f1f5f9;
+        color: #0c1018;
+      }
+
+      .brand-mark svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .brand-wordmark {
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        height: 100%;
+      }
+
+      .nav-link {
+        height: 100%;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.94rem;
+        font-weight: 600;
+        padding: 0 2px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease, border-color 150ms ease;
+      }
+
+      .nav-link:hover {
+        color: var(--ink);
+      }
+
+      .nav-link.active {
+        color: var(--ink);
+        border-bottom-color: var(--accent);
+      }
+
+      .nav-count {
+        font-size: 0.78rem;
+        color: var(--accent-text);
+        font-weight: 700;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      /* Shared Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 10px 18px;
+        border-radius: var(--radius-control);
+        border: 1px solid transparent;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, color 150ms ease;
+      }
+
+      .btn:active:not(:disabled) {
+        transform: scale(0.985);
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        color: var(--ink);
+        border-color: var(--border-strong);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: var(--surface-subtle);
+      }
+
+      .btn-danger {
+        background: var(--red);
+        color: #ffffff;
+      }
+
+      .btn-danger:hover:not(:disabled) {
+        background: var(--red-hover);
+      }
+
+      .btn-success {
+        background: var(--green);
+        color: #ffffff;
+      }
+
+      .btn-success:hover:not(:disabled) {
+        background: var(--green-hover);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--muted);
+        border-color: transparent;
+        padding: 8px 12px;
+        min-height: 38px;
+      }
+
+      .btn-ghost:hover:not(:disabled) {
+        color: var(--ink);
+        background: var(--surface-subtle);
+      }
+
+      .btn-sm {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 0.84rem;
+      }
+
+      .btn-full {
+        width: 100%;
+      }
+
+      .text-btn {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--accent-text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .text-btn:hover {
+        text-decoration: underline;
+      }
+
+      .avatar-badge {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #ffffff;
+        display: inline-grid;
+        place-items: center;
+        font-size: 0.76rem;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+
+      /* Form Inputs */
+      .field-label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 6px;
+      }
+
+      .input,
+      .select {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.94rem;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .input:focus,
+      .select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .inline-row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .prefix-box {
+        min-height: 44px;
+        padding: 0 12px;
+        display: inline-flex;
+        align-items: center;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border-strong);
+        background: var(--surface-subtle);
+        font-weight: 700;
+        font-size: 0.92rem;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      /* Page Shell */
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 20px;
+      }
+
+      .card-title {
+        margin: 0 0 4px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .card-sub {
+        margin: 0 0 16px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      /* SIGN-IN GATEWAY (2-Column Editorial Split) */
+      .gateway-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 32px;
+        align-items: start;
+        padding-top: 12px;
+      }
+
+      .hero-kicker {
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        margin: 0 0 14px;
+        font-size: clamp(2.1rem, 4vw, 3.25rem);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+
+      .hero-lead {
+        margin: 0 0 24px;
+        font-size: 1.02rem;
+        color: var(--muted);
+        max-width: 52ch;
+      }
+
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 24px;
+      }
+
+      .hero-metric-val {
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .hero-metric-lbl {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .role-choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .role-option {
+        text-align: left;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 18px;
+        cursor: pointer;
+        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+      }
+
+      .role-option:hover {
+        border-color: var(--border-strong);
+        transform: translateY(-2px);
+      }
+
+      .role-option.selected-customer {
+        border-color: var(--barber-blue);
+        background: var(--accent-soft);
+      }
+
+      .role-option.selected-shop {
+        border-color: var(--barber-red);
+        background: var(--red-soft);
+      }
+
+      .role-option-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .role-option-title {
+        font-size: 1.08rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .role-option-state {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .role-option.selected-customer .role-option-state {
+        color: var(--barber-blue);
+      }
+
+      .role-option.selected-shop .role-option-state {
+        color: var(--barber-red);
+      }
+
+      .role-option-desc {
+        font-size: 0.86rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .gateway-auth-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--barber-blue);
+        border-radius: var(--radius-card);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .gateway-auth-card.shop-accent {
+        border-top-color: var(--barber-red);
+      }
+
+      /* Segmented Control */
+      .segmented {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+        padding: 4px;
+        background: var(--surface-subtle);
+        border-radius: var(--radius-control);
+        margin-bottom: 16px;
+      }
+
+      .segmented-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .segmented-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .seg-btn {
+        min-height: 38px;
+        border: 0;
+        border-radius: 7px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 6px 8px;
+        white-space: nowrap;
+        transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Typeable Shop Picker */
+      .shop-picker-box {
+        padding: 14px;
+        border-radius: 12px;
+        background: var(--surface-subtle);
+        margin-bottom: 16px;
+      }
+
+      .typeahead-wrap {
+        position: relative;
+      }
+
+      .typeahead-list {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        z-index: 25;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-control);
+        box-shadow: var(--shadow-md);
+        max-height: 220px;
+        overflow-y: auto;
+      }
+
+      .typeahead-list.open {
+        display: block;
+      }
+
+      .typeahead-item {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        color: var(--ink);
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .typeahead-item:last-child {
+        border-bottom: 0;
+      }
+
+      .typeahead-item:hover {
+        background: var(--accent-soft);
+      }
+
+      .typeahead-name {
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+
+      .typeahead-meta {
+        font-size: 0.78rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .match-hint {
+        margin-top: 6px;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .match-hint.ok {
+        color: var(--green-text);
+      }
+
+      .match-hint.new {
+        color: var(--red-text);
+      }
+
+      .quick-account-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .quick-account-btn {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .quick-account-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-subtle);
+      }
+
+      .quick-account-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .quick-account-email {
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .divider-line {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 14px 0;
+      }
+
+      .status-banner {
+        display: none;
+        padding: 10px 12px;
+        border-radius: var(--radius-control);
+        font-size: 0.86rem;
+        font-weight: 600;
+        margin-top: 12px;
+      }
+
+      .status-banner.show {
+        display: block;
+      }
+
+      .status-banner.info {
+        background: var(--accent-soft);
+        color: var(--accent-text);
+        border: 1px solid var(--accent-border);
+      }
+
+      .status-banner.ok {
+        background: var(--green-soft);
+        color: var(--green-text);
+        border: 1px solid var(--green-border);
+      }
+
+      .status-banner.err {
+        background: var(--red-soft);
+        color: var(--red-text);
+        border: 1px solid var(--red-border);
+      }
+
+      /* CUSTOMER WORKSPACE */
+      .command-bar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 12px;
+        align-items: center;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 12px 16px;
+        margin-bottom: 16px;
+      }
+
+      .loc-trigger {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: 0;
+        padding: 4px 12px 4px 4px;
+        border-right: 1px solid var(--border);
+        text-align: left;
+        cursor: pointer;
+        color: var(--ink);
+        min-height: 44px;
+      }
+
+      .loc-trigger-title {
+        font-size: 0.94rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+
+      .loc-trigger-sub {
+        font-size: 0.78rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .search-wrap {
+        position: relative;
+        width: 100%;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        padding-left: 38px;
+      }
+
+      .toolbar-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .cat-scroller {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        margin-bottom: 10px;
+      }
+
+      .cat-scroller::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        min-height: 36px;
+        padding: 6px 13px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .filter-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--surface-subtle);
+      }
+
+      .filter-btn[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+
+      .deals-meta-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 14px 0 16px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      .deals-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .deal-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .deal-card:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .deal-card.paused {
+        opacity: 0.68;
+        background: var(--surface-subtle);
+      }
+
+      .deal-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .deal-shop-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .deal-shop-name {
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .heart-btn {
+        background: transparent;
+        border: 0;
+        width: 32px;
+        height: 32px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 6px;
+        cursor: pointer;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+
+      .heart-btn:hover {
+        background: var(--surface-subtle);
+      }
+
+      .heart-btn[aria-pressed='true'] {
+        color: var(--red);
+      }
+
+      .deal-meta-line {
+        font-size: 0.83rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .deal-discount-block {
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .deal-discount-num {
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--red-text);
+      }
+
+      .deal-card.paused .deal-discount-num {
+        color: var(--muted);
+      }
+
+      .deal-discount-lbl {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .deal-middle {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .deal-service {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .deal-wait {
+        font-size: 0.83rem;
+        font-weight: 600;
+        margin-top: 3px;
+      }
+
+      .deal-wait.ok {
+        color: var(--green-text);
+      }
+
+      .deal-wait.mid {
+        color: var(--amber-text);
+      }
+
+      .deal-wait.busy {
+        color: var(--red-text);
+      }
+
+      .deal-price-col {
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .deal-price-now {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .deal-price-old {
+        font-size: 0.85rem;
+        color: var(--muted);
+        text-decoration: line-through;
+        margin-right: 6px;
+      }
+
+      .deal-seats {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .friend-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: var(--radius-control);
+        border: 1px dashed var(--accent-border);
+        background: var(--accent-soft);
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--accent-text);
+        cursor: pointer;
+      }
+
+      .friend-toggle input {
+        width: 17px;
+        height: 17px;
+        accent-color: var(--accent);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .deal-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .deal-footer-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .countdown-text {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .countdown-text.low {
+        color: var(--red-text);
+      }
+
+      .deal-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .empty-box {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 48px 20px;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-card);
+        color: var(--muted);
+      }
+
+      /* ACCOUNT VIEW */
+      .kpi-row-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .kpi-row-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .kpi-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        padding: 18px;
+      }
+
+      .kpi-val {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+      }
+
+      .kpi-lbl {
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      .stamp-track {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .stamp-slot {
+        height: 6px;
+        flex: 1;
+        border-radius: 3px;
+        background: var(--surface-subtle);
+      }
+
+      .stamp-slot.filled {
+        background: var(--green);
+      }
+
+      .split-2col {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .list-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .list-row:first-child {
+        border-top: 0;
+        padding-top: 4px;
+      }
+
+      .list-row-title {
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+
+      .list-row-meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* SHOP PARTNER CONSOLE */
+      .partner-banner {
+        background: var(--partner-bg);
+        color: var(--partner-ink);
+        border: 1px solid var(--partner-border);
+        border-radius: var(--radius-card);
+        padding: 20px 22px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .partner-title {
+        margin: 0 0 4px;
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .partner-meta {
+        font-size: 0.86rem;
+        color: var(--partner-muted);
+      }
+
+      .partner-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .partner-typeahead {
+        min-width: 240px;
+      }
+
+      .partner-banner .input {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        min-height: 40px;
+      }
+
+      .partner-banner .input::placeholder {
+        color: #94a3b8;
+      }
+
+      .partner-banner .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+
+      .partner-banner .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .kill-card {
+        background: var(--red-soft);
+        border: 1.5px solid var(--red-border);
+        border-radius: var(--radius-card);
+        padding: 18px 20px;
+        margin-bottom: 18px;
+      }
+
+      .kill-card.resumed-state {
+        background: var(--green-soft);
+        border-color: var(--green-border);
+      }
+
+      .kill-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .suggest-box {
+        padding: 12px 14px;
+        border-radius: var(--radius-control);
+        background: var(--amber-soft);
+        border: 1px solid var(--amber-border);
+        color: var(--ink);
+        font-size: 0.86rem;
+      }
+
+      .suggest-title {
+        font-weight: 700;
+        color: var(--amber-text);
+        margin-bottom: 2px;
+      }
+
+      .preset-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* Busy Times Bar Chart */
+      .bars-chart {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        align-items: end;
+        height: 150px;
+        padding-top: 16px;
+        margin-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      .bar-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        height: 100%;
+        gap: 8px;
+      }
+
+      .bar-fill {
+        width: 100%;
+        max-width: 48px;
+        border-radius: 6px 6px 2px 2px;
+        background: var(--border-strong);
+        transition: height 250ms ease;
+      }
+
+      .bar-col.best .bar-fill {
+        background: var(--accent);
+      }
+
+      .bar-val {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .bar-col.best .bar-val {
+        color: var(--ink);
+      }
+
+      .bar-lbl {
+        font-size: 0.78rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(12, 16, 24, 0.62);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-sheet {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-card);
+        width: 100%;
+        max-width: 460px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 24px;
+        box-shadow: var(--shadow-lg);
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .modal-title {
+        margin: 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .qr-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--surface-subtle);
+        margin: 12px 0;
+      }
+
+      .qr-stage svg {
+        width: 176px;
+        height: 176px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+
+      .pin-big {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        color: var(--green-text);
+        text-align: center;
+        margin: 8px 0 4px;
+      }
+
+      .map-embed {
+        width: 100%;
+        height: 200px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: block;
+        margin: 10px 0;
+        background: var(--surface-subtle);
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%) translateY(12px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        box-shadow: var(--shadow-md);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 80;
+        transition: opacity 180ms ease, transform 180ms ease;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 960px) {
+        .gateway-grid,
+        .split-2col {
+          grid-template-columns: 1fr;
+        }
+        .deals-grid {
+          grid-template-columns: 1fr;
+        }
+        .kpi-row-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .topbar-inner {
+          padding: 0 14px;
+          gap: 12px;
+        }
+        .topnav {
+          gap: 14px;
+        }
+        .command-bar {
+          grid-template-columns: 1fr;
+        }
+        .loc-trigger {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+          padding: 0 0 10px;
+        }
+        .role-choice-grid,
+        .kpi-row-3 {
+          grid-template-columns: 1fr;
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .container {
+          padding: 16px 14px 56px;
+        }
+        .partner-typeahead {
+          min-width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="barber-pole" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar (Clean 3-Zone Contract) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" id="brandBtn" class="brand-lockup" aria-label="Khali Kursi Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path
+                fill="currentColor"
+                d="M28 8h44a6 6 0 0 1 6 6l-3 38H25L22 14a6 6 0 0 1 6-6zm-6 50h56a5 5 0 0 1 5 5v7a5 5 0 0 1-5 5H22a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5zm4 22h7l-3 16h-7zm40 0h7l3 16h-7z"
+              />
+              <path
+                stroke="#c82333"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M38 31l9 9 16-17"
+              />
+            </svg>
+          </span>
+          <span class="brand-wordmark">Khali Kursi</span>
+        </button>
+
+        <nav id="topNav" class="topnav hidden" aria-label="Workspace navigation"></nav>
+
+        <div class="topbar-actions">
+          <button type="button" id="themeBtn" class="btn btn-ghost btn-sm" aria-label="Toggle color theme">
+            Dark
+          </button>
+          <button type="button" id="switchRoleBtn" class="btn btn-secondary btn-sm hidden">
+            Switch role
+          </button>
+          <button type="button" id="accountChipBtn" class="btn btn-secondary btn-sm hidden"></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 1. ROLE-DIFFERENTIATED SIGN-IN GATEWAY -->
+      <section id="gatewayView" aria-label="Sign in and role selection">
+        <div class="gateway-grid">
+          <div>
+            <div class="hero-kicker">Local services · Real-time weekday slots</div>
+            <h1 class="hero-title">Empty chairs near you, filled at a discount.</h1>
+            <p class="hero-lead">
+              Local barbers, salons, turf grounds, cafes, and neighborhood services post short weekday discounts when
+              seats sit empty. Pick your side to sign in — customers and shop owners get completely separate workspaces.
+            </p>
+
+            <div class="hero-metrics">
+              <div>
+                <div class="hero-metric-val tabular" id="heroLiveDeals">11</div>
+                <div class="hero-metric-lbl">Live offers right now</div>
+              </div>
+              <div>
+                <div class="hero-metric-val tabular" id="heroShopCount">11</div>
+                <div class="hero-metric-lbl">Nearby local shops</div>
+              </div>
+              <div>
+                <div class="hero-metric-val tabular">Up to 50%</div>
+                <div class="hero-metric-lbl">Off empty weekday slots</div>
+              </div>
+            </div>
+
+            <div class="role-choice-grid" role="radiogroup" aria-label="Choose your role">
+              <button type="button" id="chooseCustomerBtn" class="role-option selected-customer" role="radio" aria-checked="true">
+                <div class="role-option-head">
+                  <span class="role-option-title">I want a deal</span>
+                  <span class="role-option-state" id="custRoleState">Selected</span>
+                </div>
+                <div class="role-option-desc">
+                  Browse live offers sorted by GPS distance, book with a QR PIN, split deals with a friend, and track visits.
+                </div>
+              </button>
+
+              <button type="button" id="chooseShopBtn" class="role-option" role="radio" aria-checked="false">
+                <div class="role-option-head">
+                  <span class="role-option-title">I run a shop</span>
+                  <span class="role-option-state" id="shopRoleState">Partner console</span>
+                </div>
+                <div class="role-option-desc">
+                  Post empty-chair slots in seconds, pause when full, redeem customer PINs, schedule repeat offers, and verify GST.
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div id="gatewayAuthCard" class="gateway-auth-card">
+            <div id="gatewayFormMount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CUSTOMER WORKSPACE -->
+      <section id="customerView" class="hidden" aria-label="Customer deals workspace">
+        <!-- Customer Sub-view: Deals -->
+        <div id="custDealsPane">
+          <div class="command-bar">
+            <button type="button" id="openLocBtn" class="loc-trigger">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+                <circle cx="12" cy="11" r="2.2" />
+              </svg>
+              <div>
+                <div class="loc-trigger-title">
+                  <span id="locLabel">City Centre</span>
+                  <span style="font-size: 0.78rem; color: var(--accent-text);">Change</span>
+                </div>
+                <div class="loc-trigger-sub" id="locSub">Tap Change for live GPS or your locality</div>
+              </div>
+            </button>
+
+            <div class="search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <label for="searchInput" class="sr-only">Search offers</label>
+              <input
+                type="search"
+                id="searchInput"
+                class="input search-input"
+                placeholder="Search haircut, turf, laundry, cafe, co-working..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <label for="sortSelect" class="sr-only">Sort offers</label>
+              <select id="sortSelect" class="select" style="min-width: 165px;">
+                <option value="near">Sort: Nearest</option>
+                <option value="off">Sort: Biggest discount</option>
+                <option value="end">Sort: Ending soon</option>
+                <option value="rate">Sort: Top rated</option>
+                <option value="price">Sort: Lowest price</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catBar" class="cat-scroller" role="group" aria-label="Categories"></div>
+
+          <div class="deals-meta-bar">
+            <div id="filterBar" class="inline-row" style="flex-wrap: wrap;" role="group" aria-label="Quick filters"></div>
+            <div id="dealsCountText" class="tabular"></div>
+          </div>
+
+          <div id="dealsGrid" class="deals-grid"></div>
+        </div>
+
+        <!-- Customer Sub-view: My Account -->
+        <div id="custAccountPane" class="hidden">
+          <div class="kpi-row-3">
+            <div class="kpi-card">
+              <div class="kpi-val tabular" id="accSaved">₹0</div>
+              <div class="kpi-lbl">Saved so far on redeemed visits</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val tabular" id="accVisits">0</div>
+              <div class="kpi-lbl">Completed visits</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-val tabular" id="accStamp">0/5</div>
+              <div class="kpi-lbl">Visits toward a free ₹50 credit</div>
+              <div id="accStampTrack" class="stamp-track" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="split-2col">
+            <div class="form-stack">
+              <div class="card">
+                <h2 class="card-title">My bookings</h2>
+                <p class="card-sub">Show your QR or 4-digit PIN at the shop counter before the arrival window ends.</p>
+                <div id="accBookingsList"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Saved shops</h2>
+                <p class="card-sub">Shops you hearted for faster repeat bookings.</p>
+                <div id="accFavsList"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">My free windows</h2>
+              <p class="card-sub">Match alerts to your weekday schedule so deals never feel like spam.</p>
+              <div class="form-stack">
+                <div class="grid-2">
+                  <div>
+                    <label for="prefDays" class="field-label">Days</label>
+                    <select id="prefDays" class="select">
+                      <option value="weekdays">Weekdays</option>
+                      <option value="weekends">Weekends</option>
+                      <option value="all">Every day</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="prefSlot" class="field-label">Time window</label>
+                    <select id="prefSlot" class="select">
+                      <option value="any">Any time</option>
+                      <option value="11-15">11 AM to 3 PM</option>
+                      <option value="15-18">3 PM to 6 PM</option>
+                      <option value="18-21">6 PM to 9 PM</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label for="prefKm" class="field-label">Within distance</label>
+                    <select id="prefKm" class="select">
+                      <option value="1">1 km</option>
+                      <option value="2" selected>2 km</option>
+                      <option value="5">5 km</option>
+                      <option value="30">Anywhere</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="prefCat" class="field-label">Looking for</label>
+                    <select id="prefCat" class="select"></select>
+                  </div>
+                </div>
+                <button type="button" id="sendTestAlertBtn" class="btn btn-primary btn-full">
+                  Send me a test alert
+                </button>
+                <div id="prefSummary" class="list-row-meta"></div>
+                <div id="prefMatches"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SHOP OWNER PARTNER CONSOLE -->
+      <section id="shopView" class="hidden" aria-label="Shop partner console">
+        <div class="partner-banner">
+          <div>
+            <h1 class="partner-title" id="partnerShopName">Royal Cuts</h1>
+            <div class="partner-meta" id="partnerShopMeta">Barber · Main Market · GST verified</div>
+          </div>
+          <div class="partner-controls">
+            <div class="typeahead-wrap partner-typeahead">
+              <label for="partnerShopSearch" class="sr-only">Type or switch active shop</label>
+              <input
+                type="text"
+                id="partnerShopSearch"
+                class="input"
+                placeholder="Switch or type shop..."
+                autocomplete="off"
+              />
+              <div id="partnerShopList" class="typeahead-list" role="listbox"></div>
+            </div>
+            <button type="button" id="jumpAddShopBtn" class="btn btn-secondary btn-sm">
+              + Add shop
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-row-4">
+          <div class="kpi-card">
+            <div class="kpi-val tabular" id="kpiPosted">0</div>
+            <div class="kpi-lbl">Offers posted</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val tabular" id="kpiBooked">0</div>
+            <div class="kpi-lbl">Customers booked</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val tabular" id="kpiShowed">0</div>
+            <div class="kpi-lbl">Showed up · <span id="kpiNoShows">0</span> no-shows</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val tabular" id="kpiRevenue">₹0</div>
+            <div class="kpi-lbl">Extra revenue · <span id="kpiComm">₹0</span> commission</div>
+          </div>
+        </div>
+
+        <!-- Shop Sub-view 1: Live Counter -->
+        <div id="shopCounterPane">
+          <div class="split-2col">
+            <!-- Left: Kill Switch + Empty Chair Composer -->
+            <div>
+              <div id="killCard" class="kill-card">
+                <div class="kill-head">
+                  <div>
+                    <h2 class="card-title" style="margin-bottom: 2px;">Shop too busy?</h2>
+                    <div id="killDesc" class="list-row-meta" style="color: var(--ink);">
+                      Walk-ins filled up? One tap pauses all active offers immediately.
+                    </div>
+                  </div>
+                  <button type="button" id="killBtn" class="btn btn-danger">
+                    Stop: we're full
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Empty chair? Tell nearby customers</h2>
+                <p class="card-sub">Offers appear instantly in the Deals feed while seats last.</p>
+
+                <div id="smartSuggestBox" class="suggest-box" style="margin-bottom: 16px;"></div>
+
+                <form id="postOfferForm" class="form-stack">
+                  <div>
+                    <span class="field-label">Quick service presets</span>
+                    <div id="quickPresetBar" class="preset-row"></div>
+                  </div>
+
+                  <div class="grid-2">
+                    <div>
+                      <label for="offerSvcInput" class="field-label">Service</label>
+                      <input type="text" id="offerSvcInput" class="input" value="Haircut + Beard" required maxlength="60" />
+                    </div>
+                    <div>
+                      <label for="offerPriceInput" class="field-label">Full price (₹)</label>
+                      <input type="number" id="offerPriceInput" class="input tabular" value="200" min="10" max="10000" required />
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="field-label">Seats free right now</span>
+                    <div id="seatsSeg" class="segmented segmented-4" role="group" aria-label="Seats free">
+                      <button type="button" class="seg-btn" data-seats="1">1 seat</button>
+                      <button type="button" class="seg-btn active" data-seats="2">2 seats</button>
+                      <button type="button" class="seg-btn" data-seats="3">3 seats</button>
+                      <button type="button" class="seg-btn" data-seats="4">4 seats</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="field-label">Discount percentage</span>
+                    <div id="discountSeg" class="segmented segmented-4" role="group" aria-label="Discount">
+                      <button type="button" class="seg-btn" data-off="20">20% off</button>
+                      <button type="button" class="seg-btn" data-off="30">30% off</button>
+                      <button type="button" class="seg-btn active" data-off="40">40% off</button>
+                      <button type="button" class="seg-btn" data-off="50">50% off</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="offerMinSelect" class="field-label">Offer stays open for</label>
+                    <select id="offerMinSelect" class="select">
+                      <option value="1">1 minute (quick test)</option>
+                      <option value="30">30 minutes</option>
+                      <option value="60" selected>60 minutes</option>
+                      <option value="90">90 minutes</option>
+                    </select>
+                  </div>
+
+                  <button type="submit" id="postOfferBtn" class="btn btn-primary btn-full">
+                    Post offer now
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Right: Redeem Customer + Crowd Meter -->
+            <div class="form-stack">
+              <div class="card">
+                <h2 class="card-title">Redeem a customer</h2>
+                <p class="card-sub">Enter their 4-digit PIN or paste the scanned QR text (KHALIKURSI:XXXX).</p>
+                <div class="inline-row" style="margin-bottom: 12px;">
+                  <label for="redeemPinInput" class="sr-only">4-digit PIN or QR text</label>
+                  <input
+                    type="text"
+                    id="redeemPinInput"
+                    class="input tabular"
+                    placeholder="4-digit PIN or KHALIKURSI:1234"
+                    autocomplete="off"
+                  />
+                  <button type="button" id="redeemBtn" class="btn btn-primary">Redeem</button>
+                </div>
+                <div id="redeemFeedback" class="status-banner" role="status"></div>
+                <div id="shopBookingsList" style="margin-top: 12px;"></div>
+              </div>
+
+              <div class="card">
+                <h2 class="card-title">Crowd meter</h2>
+                <p class="card-sub">Updates the wait-time label on every live offer for this shop.</p>
+                <div id="crowdSeg" class="segmented segmented-3" role="group" aria-label="Current crowd level">
+                  <button type="button" class="seg-btn active" data-wait="0">Empty · Zero wait</button>
+                  <button type="button" class="seg-btn" data-wait="10">Few · ~10 min</button>
+                  <button type="button" class="seg-btn" data-wait="25">Packed · ~25 min</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Sub-view 2: Analytics & Repeat Offers -->
+        <div id="shopAnalyticsPane" class="hidden">
+          <div class="split-2col">
+            <div class="card">
+              <h2 class="card-title">Busy times & shop performance</h2>
+              <p class="card-sub" id="dashSubLine">Slot demand for this shop. Best window highlighted.</p>
+
+              <div class="grid-2" style="margin-bottom: 12px;">
+                <div style="padding: 12px; border-radius: 10px; background: var(--surface-subtle);">
+                  <div class="kpi-val tabular" id="dashFilled" style="font-size: 1.4rem;">0</div>
+                  <div class="kpi-lbl">Seats filled at this shop</div>
+                </div>
+                <div style="padding: 12px; border-radius: 10px; background: var(--surface-subtle);">
+                  <div class="kpi-val" id="dashBestSlot" style="font-size: 1.4rem;">Afternoon</div>
+                  <div class="kpi-lbl" id="dashBestRange">Peak demand window</div>
+                </div>
+              </div>
+
+              <div id="busyBars" class="bars-chart" role="img" aria-label="Demand by time of day"></div>
+              <div class="list-row-meta" style="margin-top: 12px;">
+                Taller bars indicate busier hours. Combines baseline demand with your live redeemed bookings.
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Repeat offers (set once)</h2>
+              <p class="card-sub">Automatically go live 30 minutes before quiet weekday slots. Weekends stay full price.</p>
+
+              <div id="repeatRulesList" style="margin-bottom: 16px;"></div>
+
+              <hr class="divider-line" />
+
+              <form id="repeatRuleForm" class="form-stack">
+                <div class="grid-2">
+                  <div>
+                    <label for="rpDays" class="field-label">Repeat on</label>
+                    <select id="rpDays" class="select">
+                      <option value="1,2,3,4,5">Every weekday</option>
+                      <option value="1,2,3">Mon to Wed</option>
+                      <option value="2,3,4">Tue to Thu</option>
+                      <option value="4,5">Thu and Fri</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="rpOff" class="field-label">Discount</label>
+                    <select id="rpOff" class="select">
+                      <option value="20">20% off</option>
+                      <option value="30">30% off</option>
+                      <option value="35" selected>35% off</option>
+                      <option value="40">40% off</option>
+                      <option value="50">50% off</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label for="rpFrom" class="field-label">From</label>
+                    <input type="time" id="rpFrom" class="input tabular" value="14:00" required />
+                  </div>
+                  <div>
+                    <label for="rpTo" class="field-label">To</label>
+                    <input type="time" id="rpTo" class="input tabular" value="16:00" required />
+                  </div>
+                </div>
+                <div class="list-row-meta">
+                  Uses the service, full price, and seat count currently configured in the Live Counter tab.
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Save repeat offer</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Sub-view 3: Shop Registration & Official GST -->
+        <div id="shopSetupPane" class="hidden">
+          <div class="split-2col">
+            <div class="card">
+              <h2 class="card-title">Official GSTIN verification</h2>
+              <p class="card-sub">
+                Validates the 15-character Indian GSTIN using the official GSTN Mod-36 checksum, decodes state &amp; PAN entity type, and queries live GSP registry when configured.
+              </p>
+
+              <div id="shopGstStatusBox" class="status-banner" style="margin-top: 0; margin-bottom: 14px;"></div>
+
+              <form id="shopGstForm" class="form-stack">
+                <div>
+                  <label for="shopGstInput" class="field-label">15-character GSTIN</label>
+                  <input
+                    type="text"
+                    id="shopGstInput"
+                    class="input tabular"
+                    maxlength="15"
+                    placeholder="23ABCPE1234F1Z5"
+                    style="text-transform: uppercase;"
+                    autocomplete="off"
+                    required
+                  />
+                </div>
+                <div class="inline-row" style="flex-wrap: wrap;">
+                  <button type="submit" id="shopGstSubmitBtn" class="btn btn-primary" style="flex: 1;">
+                    Verify GSTIN officially
+                  </button>
+                  <button type="button" id="shopGstSampleBtn" class="btn btn-secondary">
+                    Fill sample GSTIN
+                  </button>
+                </div>
+              </form>
+
+              <div id="shopGstResult" style="margin-top: 14px;"></div>
+
+              <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.84rem; color: var(--muted);">
+                Want to double-check taxpayer status directly with the government?
+                <a
+                  href="https://services.gst.gov.in/services/searchtp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-btn"
+                  style="margin-left: 4px;"
+                >
+                  Open official GST Portal →
+                </a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title">Add your shop</h2>
+              <p class="card-sub">Register a new shop and immediately start posting weekday empty-chair deals.</p>
+
+              <form id="addShopForm" class="form-stack">
+                <div class="grid-2">
+                  <div>
+                    <label for="addShopName" class="field-label">Shop name</label>
+                    <input type="text" id="addShopName" class="input" placeholder="Sharma Hair & Care" maxlength="50" required />
+                  </div>
+                  <div>
+                    <label for="addShopArea" class="field-label">Area / Landmark</label>
+                    <input type="text" id="addShopArea" class="input" placeholder="Main Market, Civil Lines" maxlength="50" required />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label for="addShopCat" class="field-label">Category</label>
+                    <select id="addShopCat" class="select"></select>
+                  </div>
+                  <div>
+                    <label for="addShopKm" class="field-label">Distance from centre (km)</label>
+                    <input type="number" id="addShopKm" class="input tabular" step="0.1" min="0.1" max="30" value="0.9" />
+                  </div>
+                </div>
+                <button type="button" id="addShopGpsBtn" class="btn btn-secondary btn-full">
+                  Use my current GPS as shop location
+                </button>
+                <label class="inline-row" style="font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+                  <input type="checkbox" id="addShopOwnCheck" style="width: 17px; height: 17px; accent-color: var(--accent);" />
+                  I own or manage this shop
+                </label>
+                <button type="submit" class="btn btn-primary btn-full">Add shop &amp; open counter</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL 1: BOOKING TICKET (QR + PIN) -->
+    <div id="ticketModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+      <div class="modal-sheet" style="max-width: 390px; text-align: center;">
+        <h3 id="ticketTitle" class="modal-title">Seat booked</h3>
+        <p id="ticketMeta" class="card-sub" style="margin-top: 4px;"></p>
+
+        <div id="ticketQrWrap" class="qr-stage"></div>
+        <div id="ticketPin" class="pin-big tabular">0000</div>
+        <p class="card-sub" style="margin-bottom: 16px;">
+          Show this QR or read the 4-digit PIN at the shop counter. Your seat is held until the arrival time above.
+        </p>
+
+        <div class="grid-2">
+          <button type="button" id="ticketMapBtn" class="btn btn-secondary">Map &amp; reviews</button>
+          <button type="button" id="ticketCloseBtn" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: SHOP MAP & REVIEWS -->
+    <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <div class="modal-sheet" style="max-width: 480px;">
+        <div class="modal-head">
+          <div>
+            <h3 id="infoTitle" class="modal-title">Shop details</h3>
+            <div id="infoMeta" class="list-row-meta"></div>
+          </div>
+          <button type="button" id="infoCloseX" class="btn btn-ghost btn-sm" aria-label="Close">Close</button>
+        </div>
+
+        <iframe id="infoMapFrame" class="map-embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Shop location map"></iframe>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <a id="infoDirLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Directions</a>
+          <a id="infoGoogleLink" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Google reviews</a>
+        </div>
+
+        <h4 class="card-title" style="font-size: 1rem;">Customer reviews</h4>
+        <div id="infoReviewsList" style="margin-bottom: 14px;"></div>
+
+        <form id="reviewForm" class="form-stack" style="padding-top: 12px; border-top: 1px solid var(--border);">
+          <div class="grid-2">
+            <div>
+              <label for="revRating" class="field-label">Rating</label>
+              <select id="revRating" class="select">
+                <option value="5">5 stars</option>
+                <option value="4">4 stars</option>
+                <option value="3">3 stars</option>
+                <option value="2">2 stars</option>
+                <option value="1">1 star</option>
+              </select>
+            </div>
+            <div>
+              <label for="revText" class="field-label">Your review</label>
+              <input type="text" id="revText" class="input" placeholder="Clean work, zero wait..." maxlength="160" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Post review</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 3: LOCATION PICKER (BLINKIT-STYLE GPS) -->
+    <div id="locModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="locModalTitle">
+      <div class="modal-sheet" style="max-width: 430px;">
+        <div class="modal-head">
+          <div>
+            <h3 id="locModalTitle" class="modal-title">Set your location</h3>
+            <div class="list-row-meta">Closest empty chairs and walking times update immediately.</div>
+          </div>
+          <button type="button" id="locCloseBtn" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+
+        <button type="button" id="detectGpsBtn" class="btn btn-primary btn-full" style="margin-bottom: 10px;">
+          Use my current GPS location
+        </button>
+        <div id="gpsStatusBanner" class="status-banner" role="status"></div>
+
+        <div style="margin-top: 16px;">
+          <span class="field-label">Popular areas &amp; cities</span>
+          <div id="areaPresetGrid" class="preset-row" style="margin-bottom: 16px;"></div>
+        </div>
+
+        <form id="customAreaForm" class="form-stack">
+          <div>
+            <label for="customAreaInput" class="field-label">Or type your locality</label>
+            <div class="inline-row">
+              <input type="text" id="customAreaInput" class="input" placeholder="e.g. Civil Lines, Station Road" maxlength="40" />
+              <button type="submit" class="btn btn-secondary">Set</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 4: GST VERIFICATION GATE FOR SHOP OWNERS -->
+    <div id="gstGateModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gstGateTitle">
+      <div class="modal-sheet" style="max-width: 430px;">
+        <div class="modal-head">
+          <div>
+            <h3 id="gstGateTitle" class="modal-title">Verify your shop GSTIN</h3>
+            <div class="list-row-meta">Verified businesses display a GST-verified trust badge to customers.</div>
+          </div>
+          <button type="button" id="gstGateBackBtn" class="btn btn-ghost btn-sm">Back</button>
+        </div>
+
+        <form id="gstGateForm" class="form-stack">
+          <div>
+            <label for="gstGateInput" class="field-label">15-character GSTIN</label>
+            <input
+              type="text"
+              id="gstGateInput"
+              class="input tabular"
+              maxlength="15"
+              placeholder="23ABCPE1234F1Z5"
+              style="text-transform: uppercase;"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div id="gstGateFeedback" class="status-banner" role="status" style="margin-top: 0;"></div>
+          <button type="submit" id="gstGateSubmitBtn" class="btn btn-primary btn-full">
+            Verify &amp; open Partner Console
+          </button>
+          <div class="inline-row" style="justify-content: space-between; margin-top: 2px;">
+            <button type="button" id="gstGateSampleBtn" class="text-btn">Fill sample GSTIN</button>
+            <button type="button" id="gstGateSkipBtn" class="text-btn" style="color: var(--muted);">
+              Verify later
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 5: ACCOUNT & SWITCH ROLE -->
+    <div id="accountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accModalTitle">
+      <div class="modal-sheet" style="max-width: 400px;">
+        <div class="modal-head">
+          <h3 id="accModalTitle" class="modal-title">Signed-in account</h3>
+          <button type="button" id="accModalCloseBtn" class="btn btn-ghost btn-sm">Close</button>
+        </div>
+        <div id="accModalBody"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (() => {
+        const now = () => Date.now();
+        const FRIEND_OFF = 10;
+        const COMMISSION = 20;
+        const GCH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const OFFICIAL_GST_PORTAL = 'https://services.gst.gov.in/services/searchtp';
+
+        const CATS = [
+          ['all', 'All'],
+          ['barber', 'Barber'],
+          ['salon', 'Salon'],
+          ['turf', 'Turf & games'],
+          ['cafe', 'Cafe'],
+          ['gym', 'Gym'],
+          ['laundry', 'Laundry'],
+          ['print', 'Printing & xerox'],
+          ['mess', 'Tiffin & mess'],
+          ['bike', 'Bike repair'],
+          ['study', 'Co-working'],
+        ];
+
+        const QUICK_PRESETS = {
+          barber: [
+            ['Haircut', 150],
+            ['Haircut + Beard', 250],
+            ['Beard trim', 80],
+          ],
+          salon: [
+            ['Cleanup + Haircut', 450],
+            ['Facial', 600],
+            ['Hair spa', 700],
+          ],
+          turf: [
+            ['1 hr turf slot, per player', 120],
+            ['Gaming zone, 1 hr', 100],
+          ],
+          cafe: [
+            ['2 coffees + sandwich', 180],
+            ['Cold coffee', 90],
+          ],
+          gym: [
+            ['Day pass', 150],
+            ['Trainer session', 300],
+          ],
+          laundry: [
+            ['Wash + fold, per 5 kg', 200],
+            ['Wash + iron, per 5 kg', 260],
+            ['Ironing, 10 clothes', 80],
+          ],
+          print: [
+            ['Printouts, 50 pages B/W', 100],
+            ['Colour print, 10 pages', 100],
+            ['Spiral binding', 60],
+          ],
+          mess: [
+            ['Veg thali, lunch', 100],
+            ['Dinner thali', 110],
+            ['Weekly tiffin plan', 650],
+          ],
+          bike: [
+            ['Bike service + wash', 400],
+            ['Puncture repair', 60],
+            ['Chain + brake check', 150],
+          ],
+          study: [
+            ['Work desk, 3 hrs', 120],
+            ['Day desk pass', 250],
+            ['Group room, 2 hrs', 300],
+          ],
+        };
+
+        const AREA_PRESETS = [
+          { name: 'Bhopal · MP Nagar', sub: 'Central Market · Bhopal', lat: 23.2332, lng: 77.4343 },
+          { name: 'Indore · Vijay Nagar', sub: 'Scheme 54 · Indore', lat: 22.7533, lng: 75.8937 },
+          { name: 'Pune · Kothrud', sub: 'Paud Road · Pune', lat: 18.5074, lng: 73.8077 },
+          { name: 'Bengaluru · Indiranagar', sub: '100 Feet Road · Bengaluru', lat: 12.9784, lng: 77.6408 },
+          { name: 'Delhi · Connaught Place', sub: 'Central Delhi', lat: 28.6315, lng: 77.2167 },
+        ];
+
+        const FILTERS = [
+          ['all', 'All'],
+          ['saved', 'Saved'],
+          ['zero', 'Zero wait'],
+          ['near', 'Within 1 km'],
+          ['half', '40% off+'],
+        ];
+
+        const SLOTS = [
+          ['Morning', '8–11 AM', 8, 11],
+          ['Midday', '11 AM–2 PM', 11, 14],
+          ['Afternoon', '2–5 PM', 14, 17],
+          ['Evening', '5–8 PM', 17, 20],
+          ['Night', '8–11 PM', 20, 23],
+        ];
+
+        const DAYN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const BASE_ORIGIN = { lat: 23.2332, lng: 77.4343 };
+
+        const shops = [
+          { id: 1, name: 'Royal Cuts', area: 'Main Market', km: 0.6, wait: 0, cat: 'barber', lat: 23.2367, lng: 77.4373, paused: false, gst: '23ABCPE1234F1Z5', gstLabel: 'Verified · Madhya Pradesh' },
+          { id: 2, name: 'Fade Factory', area: 'Civil Lines', km: 0.9, wait: 10, cat: 'barber', lat: 23.2282, lng: 77.4393, paused: false, gst: '23BCPDE5678K1Z1', gstLabel: 'Verified · Madhya Pradesh' },
+          { id: 3, name: 'Glow Unisex Salon', area: 'Station Road', km: 1.8, wait: 0, cat: 'salon', lat: 23.2432, lng: 77.4243, paused: false, gst: '23GLWSP4321M1Z8', gstLabel: 'Verified · Madhya Pradesh' },
+          { id: 4, name: 'Turf Arena', area: 'Ring Road', km: 2.6, wait: 0, cat: 'turf', lat: 23.2192, lng: 77.4493, paused: false, gst: '23TRFAR9012N1Z4', gstLabel: 'Verified · Madhya Pradesh' },
+          { id: 5, name: 'Brew Bay Cafe', area: 'Main Market', km: 1.1, wait: 0, cat: 'cafe', lat: 23.2382, lng: 77.4423, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 6, name: 'Iron Den Gym', area: 'Civil Lines', km: 1.5, wait: 10, cat: 'gym', lat: 23.2242, lng: 77.4263, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 7, name: 'Suds & Fold Laundry', area: 'Main Market', km: 0.7, wait: 0, cat: 'laundry', lat: 23.2354, lng: 77.4402, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 8, name: 'Print & Copy Hub', area: 'Market Square', km: 0.4, wait: 10, cat: 'print', lat: 23.2297, lng: 77.4384, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 9, name: 'Maa Ka Tiffin', area: 'Main Market', km: 0.8, wait: 0, cat: 'mess', lat: 23.2361, lng: 77.4392, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 10, name: 'Wheel Doctor', area: 'Station Road', km: 1.4, wait: 0, cat: 'bike', lat: 23.2425, lng: 77.4254, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+          { id: 11, name: 'The Work Nook', area: 'Park Street', km: 1.0, wait: 0, cat: 'study', lat: 23.2287, lng: 77.4402, paused: false, gst: 'verified', gstLabel: 'Verified business' },
+        ];
+
+        shops.forEach((s) => {
+          s.off = { lat: s.lat - BASE_ORIGIN.lat, lng: s.lng - BASE_ORIGIN.lng };
+          s.baseArea = s.area;
+          s.area = s.baseArea + ', City Centre';
+        });
+
+        let deals = [
+          { id: 1, shop: 1, svc: 'Haircut', price: 150, off: 35, seats: 2, ends: now() + 42 * 60000 },
+          { id: 2, shop: 2, svc: 'Haircut + Beard', price: 250, off: 40, seats: 2, ends: now() + 18 * 60000 },
+          { id: 3, shop: 3, svc: 'Cleanup + Haircut', price: 450, off: 30, seats: 3, ends: now() + 75 * 60000 },
+          { id: 4, shop: 4, svc: '1 hr turf slot, per player', price: 120, off: 40, seats: 6, ends: now() + 55 * 60000 },
+          { id: 5, shop: 5, svc: '2 coffees + sandwich', price: 180, off: 30, seats: 4, ends: now() + 48 * 60000 },
+          { id: 6, shop: 6, svc: 'Day pass', price: 150, off: 50, seats: 3, ends: now() + 66 * 60000 },
+          { id: 7, shop: 7, svc: 'Wash + fold, per 5 kg', price: 200, off: 30, seats: 4, ends: now() + 80 * 60000 },
+          { id: 8, shop: 8, svc: 'Printouts, 50 pages B/W', price: 100, off: 35, seats: 6, ends: now() + 35 * 60000 },
+          { id: 9, shop: 9, svc: 'Veg thali, lunch', price: 100, off: 25, seats: 8, ends: now() + 52 * 60000 },
+          { id: 10, shop: 10, svc: 'Bike service + wash', price: 400, off: 30, seats: 2, ends: now() + 90 * 60000 },
+          { id: 11, shop: 11, svc: 'Work desk, 3 hrs', price: 120, off: 40, seats: 5, ends: now() + 70 * 60000 },
+        ];
+
+        const reviews = {
+          1: [
+            { n: 'Aarav', r: 5, t: 'Clean fade and zero waiting. Worth it.', v: true },
+            { n: 'Rohan', r: 4, t: 'Good work, much better value with the weekday deal.', v: true },
+            { n: 'Kabir', r: 5, t: 'Booked through Khali Kursi and walked right into the chair.', v: true },
+          ],
+          2: [
+            { n: 'Imran', r: 4, t: 'Beard trim was sharp. Gets busy after 5 PM.', v: true },
+            { n: 'Dev', r: 3, t: 'Fine service, slightly busy in the evening.', v: false },
+          ],
+          3: [
+            { n: 'Ananya', r: 5, t: 'Cleanup was great and staff were polite.', v: true },
+            { n: 'Priya', r: 4, t: 'Clean place and solid discount.', v: true },
+          ],
+          4: [
+            { n: 'Yash', r: 5, t: 'Good turf and splitting with 6 friends was super cheap.', v: true },
+            { n: 'Sam', r: 4, t: 'Floodlights were bright in the evening.', v: true },
+          ],
+          5: [{ n: 'Meera', r: 5, t: 'Great cold coffee and peaceful in the afternoon.', v: true }],
+        };
+
+        let rules = [
+          { id: 1, shop: 1, days: [2, 3], from: '11:00', to: '15:00', svc: 'Haircut', price: 150, off: 35, seats: 4, cat: 'barber', on: true, last: '' },
+          { id: 2, shop: 1, days: [4], from: '14:00', to: '17:00', svc: 'Haircut + Beard', price: 250, off: 30, seats: 3, cat: 'barber', on: true, last: '' },
+          { id: 3, shop: 1, days: [1], from: '12:00', to: '16:00', svc: 'Beard trim', price: 80, off: 40, seats: 2, cat: 'barber', on: true, last: '' },
+        ];
+
+        const state = {
+          user: null, // { name, via, role: 'customer'|'shop', guest, gst, gstInfo }
+          signInRole: 'customer',
+          authMode: 'google',
+          pendingPhone: '',
+          pendingOtp: '',
+          signInShopQuery: '',
+          signInMatchedShopId: null,
+          signInNewCat: 'barber',
+          signInNewArea: '',
+          pendingOwnerSignIn: null,
+
+          custSubView: 'deals', // 'deals' | 'account'
+          shopSubView: 'counter', // 'counter' | 'analytics' | 'setup'
+
+          selectedShopId: 1,
+          formSeats: 2,
+          formOff: 40,
+          nextDealId: 12,
+          nextRuleId: 4,
+          nextShopId: 12,
+
+          posted: 0,
+          claims: 0,
+          showed: 0,
+          revenue: 0,
+
+          cat: 'all',
+          filter: 'all',
+          q: '',
+          sort: 'near',
+          friendOn: {},
+          favs: new Set(),
+          bookings: [],
+          noShows: {},
+          gstOwners: {},
+          alertPrefs: { days: 'weekdays', slot: 'any', km: 2, cat: 'all' },
+
+          here: { lat: 23.2332, lng: 77.4343, name: 'City Centre', sub: 'Tap Change for live GPS or your locality', gps: false },
+          addShopPin: null,
+          lastTicketShopId: 1,
+          infoShopId: 1,
+        };
+
+        const $ = (id) => document.getElementById(id);
+        const esc = (t) =>
+          String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const shopOf = (id) => shops.find((s) => s.id === Number(id));
+        const catName = (k) => (CATS.find((c) => c[0] === k) || [0, 'Other'])[1];
+        const catOf = (d) => d.cat || (shopOf(d.shop) ? shopOf(d.shop).cat : 'barber');
+        const isGuest = () => !state.user || state.user.guest;
+
+        function calcDist(a, b) {
+          const R = 6371;
+          const rad = (x) => (x * Math.PI) / 180;
+          const dLat = rad(b.lat - a.lat);
+          const dLng = rad(b.lng - a.lng);
+          const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+          return 2 * R * Math.asin(Math.sqrt(h));
+        }
+
+        function recalcDistances() {
+          shops.forEach((s) => {
+            if (!s.owner && s.off) {
+              s.lat = state.here.lat + s.off.lat;
+              s.lng = state.here.lng + s.off.lng;
+            }
+            if (typeof s.lat === 'number' && typeof s.lng === 'number') {
+              s.km = Math.max(0.1, Math.round(calcDist(state.here, s) * 10) / 10);
+            }
+          });
+        }
+        recalcDistances();
+
+        function etaText(km) {
+          return km <= 1.5 ? Math.max(1, Math.round((km / 5) * 60)) + ' min walk' : Math.max(2, Math.round((km / 20) * 60)) + ' min by bike';
+        }
+
+        function fmtTimer(ms) {
+          const s = Math.max(0, Math.floor(ms / 1000));
+          return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        }
+
+        function fmtClock(ts) {
+          const d = new Date(ts);
+          let h = d.getHours();
+          const ap = h >= 12 ? 'PM' : 'AM';
+          h = h % 12 || 12;
+          return h + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap;
+        }
+
+        function fmtHmStr(str) {
+          const [h, m] = str.split(':').map(Number);
+          return fmtClock(new Date(2000, 0, 1, h, m).getTime());
+        }
+
+        function avgRating(shopId) {
+          const list = reviews[shopId] || [];
+          return list.length ? list.reduce((a, x) => a + x.r, 0) / list.length : 0;
+        }
+
+        function ratingLabel(shopId) {
+          const list = reviews[shopId] || [];
+          return (list.length ? '★ ' + avgRating(shopId).toFixed(1) + ' (' + list.length + ')' : 'No reviews') + ' · Map & reviews';
+        }
+
+        function waitInfo(w, paused) {
+          if (paused) return { text: 'Full, offers paused', cls: 'busy' };
+          if (w === 0) return { text: 'Zero wait right now', cls: 'ok' };
+          if (w <= 10) return { text: 'About ' + w + ' min wait', cls: 'mid' };
+          return { text: 'About ' + w + ' min wait, busy', cls: 'busy' };
+        }
+
+        let toastTimer = null;
+        function toast(msg) {
+          const t = $('toast');
+          t.textContent = msg;
+          t.classList.add('show');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => t.classList.remove('show'), 2700);
+        }
+
+        function setBanner(el, text, type) {
+          if (!el) return;
+          if (!text) {
+            el.className = 'status-banner';
+            el.textContent = '';
+            return;
+          }
+          el.className = 'status-banner show ' + (type || 'info');
+          el.textContent = text;
+        }
+
+        // Theme management
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let currentTheme = prefersDark ? 'dark' : 'light';
+        function applyTheme(t) {
+          currentTheme = t;
+          document.documentElement.setAttribute('data-theme', t);
+          $('themeBtn').textContent = t === 'dark' ? 'Light' : 'Dark';
+        }
+        applyTheme(currentTheme);
+        $('themeBtn').addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+        // Official GSTIN Checksum helper (for sample generator & instant client check)
+        function calcGstCheckDigit(base14) {
+          let sum = 0;
+          for (let i = 0; i < 14; i++) {
+            const v = GCH.indexOf(base14[i]) * (i % 2 ? 2 : 1);
+            sum += Math.floor(v / 36) + (v % 36);
+          }
+          return GCH[(36 - (sum % 36)) % 36];
+        }
+
+        function generateSampleGstin() {
+          const base = '23ABCPE' + String(Math.floor(1000 + Math.random() * 9000)) + 'F1Z';
+          return base + calcGstCheckDigit(base);
+        }
+
+        async function verifyGstinOfficial(rawGstin) {
+          const clean = String(rawGstin || '').replace(/\s+/g, '').toUpperCase();
+          try {
+            const res = await fetch('/api/verify-gst', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ gstin: clean }),
+            });
+            const data = await res.json();
+            if (!res.ok || !data.validFormat || !data.checksumValid) {
+              return { ok: false, error: data.error || 'Invalid GSTIN.' };
+            }
+            return { ok: true, data };
+          } catch {
+            // Fallback offline client checksum if backend unreachable
+            if (!/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(clean)) {
+              return { ok: false, error: 'GSTIN must be 15 characters (e.g. 23ABCPE1234F1Z5).' };
+            }
+            if (calcGstCheckDigit(clean) !== clean[14]) {
+              return { ok: false, error: 'Official GSTN check digit mismatch at character 15.' };
+            }
+            return {
+              ok: true,
+              data: {
+                gstin: clean,
+                validFormat: true,
+                checksumValid: true,
+                liveRegistryChecked: false,
+                decoded: {
+                  stateCode: clean.slice(0, 2),
+                  stateName: clean.slice(0, 2) === '23' ? 'Madhya Pradesh' : 'State ' + clean.slice(0, 2),
+                  pan: clean.slice(2, 12),
+                  entityType: clean[5] === 'P' ? 'Individual / Proprietor' : 'Registered Taxpayer',
+                },
+                message: 'Official GSTN format and Mod-36 checksum passed.',
+              },
+            };
+          }
+        }
+
+        // Typeable shop matching helper
+        function findShopByQuery(query) {
+          const clean = (query || '').trim().toLowerCase();
+          if (!clean) return null;
+          return (
+            shops.find((s) => s.name.toLowerCase() === clean) ||
+            shops.find((s) => `${s.name} (${catName(s.cat)} · ${s.area})`.toLowerCase() === clean) ||
+            null
+          );
+        }
+
+        function resolveTypedShopForSignIn() {
+          const input = $('signInShopInput');
+          const typed = (input ? input.value : state.signInShopQuery).trim();
+          if (!typed) return null;
+
+          const matched =
+            (state.signInMatchedShopId &&
+              shops.find((s) => s.id === state.signInMatchedShopId && s.name.toLowerCase() === typed.toLowerCase())) ||
+            findShopByQuery(typed);
+          if (matched) return matched.id;
+
+          const catVal = $('signInNewCat') ? $('signInNewCat').value : state.signInNewCat || 'barber';
+          const areaVal = ($('signInNewArea') ? $('signInNewArea').value : state.signInNewArea || '').trim() || 'City Centre';
+          const newShop = {
+            id: state.nextShopId++,
+            name: typed,
+            area: areaVal,
+            baseArea: areaVal,
+            km: 0.8,
+            wait: 0,
+            cat: catVal,
+            lat: state.here.lat + 0.004,
+            lng: state.here.lng + 0.004,
+            paused: false,
+            gst: null,
+            gstLabel: 'Unverified',
+          };
+          shops.push(newShop);
+          recalcDistances();
+          return newShop.id;
+        }
+
+        // ROLE & VIEW ROUTING
+        function renderTopNav() {
+          const nav = $('topNav');
+          if (!state.user) {
+            nav.classList.add('hidden');
+            $('switchRoleBtn').classList.add('hidden');
+            $('accountChipBtn').classList.add('hidden');
+            return;
+          }
+
+          nav.classList.remove('hidden');
+          $('switchRoleBtn').classList.remove('hidden');
+          $('accountChipBtn').classList.remove('hidden');
+
+          const initial = esc((state.user.name || 'K').trim().charAt(0).toUpperCase());
+          const first = esc((state.user.name || 'User').split(' ')[0]);
+          $('accountChipBtn').innerHTML = `<span class="avatar-badge">${initial}</span><span>${first}</span>`;
+
+          if (state.user.role === 'customer') {
+            const activeCount = state.bookings.filter((b) => b.by === state.user.name && b.status === 'booked').length;
+            nav.innerHTML = `
+              <button type="button" class="nav-link ${state.custSubView === 'deals' ? 'active' : ''}" data-cview="deals">Deals</button>
+              <button type="button" class="nav-link ${state.custSubView === 'account' ? 'active' : ''}" data-cview="account">
+                My account${activeCount ? ` <span class="nav-count tabular">(${activeCount})</span>` : ''}
+              </button>
+            `;
+            nav.querySelectorAll('[data-cview]').forEach((b) =>
+              b.addEventListener('click', () => {
+                state.custSubView = b.getAttribute('data-cview');
+                syncAppView();
+              })
+            );
+          } else {
+            nav.innerHTML = `
+              <button type="button" class="nav-link ${state.shopSubView === 'counter' ? 'active' : ''}" data-sview="counter">Live counter</button>
+              <button type="button" class="nav-link ${state.shopSubView === 'analytics' ? 'active' : ''}" data-sview="analytics">Analytics &amp; repeat</button>
+              <button type="button" class="nav-link ${state.shopSubView === 'setup' ? 'active' : ''}" data-sview="setup">Shop &amp; GST</button>
+            `;
+            nav.querySelectorAll('[data-sview]').forEach((b) =>
+              b.addEventListener('click', () => {
+                state.shopSubView = b.getAttribute('data-sview');
+                syncAppView();
+              })
+            );
+          }
+        }
+
+        function syncAppView() {
+          renderTopNav();
+
+          if (!state.user) {
+            document.body.removeAttribute('data-role');
+            document.documentElement.removeAttribute('data-role');
+            $('gatewayView').classList.remove('hidden');
+            $('customerView').classList.add('hidden');
+            $('shopView').classList.add('hidden');
+            renderGateway();
+            return;
+          }
+
+          $('gatewayView').classList.add('hidden');
+
+          if (state.user.role === 'shop') {
+            document.body.setAttribute('data-role', 'shop');
+            document.documentElement.setAttribute('data-role', 'shop');
+            $('customerView').classList.add('hidden');
+            $('shopView').classList.remove('hidden');
+
+            $('shopCounterPane').classList.toggle('hidden', state.shopSubView !== 'counter');
+            $('shopAnalyticsPane').classList.toggle('hidden', state.shopSubView !== 'analytics');
+            $('shopSetupPane').classList.toggle('hidden', state.shopSubView !== 'setup');
+
+            renderShopConsole();
+          } else {
+            document.body.setAttribute('data-role', 'customer');
+            document.documentElement.setAttribute('data-role', 'customer');
+            $('shopView').classList.add('hidden');
+            $('customerView').classList.remove('hidden');
+
+            $('custDealsPane').classList.toggle('hidden', state.custSubView !== 'deals');
+            $('custAccountPane').classList.toggle('hidden', state.custSubView !== 'account');
+
+            if (state.custSubView === 'deals') {
+              renderCustomerDeals();
+            } else {
+              renderCustomerAccount();
+            }
+          }
+        }
+
+        function finishSignIn(userObj, shopId) {
+          state.user = userObj;
+          state.pendingOtp = '';
+          state.pendingPhone = '';
+          state.signInShopQuery = '';
+          state.signInMatchedShopId = null;
+          state.signInNewArea = '';
+          state.pendingOwnerSignIn = null;
+
+          if (userObj.role === 'shop') {
+            state.shopSubView = 'counter';
+            if (shopId && shopOf(shopId)) {
+              state.selectedShopId = shopId;
+            }
+            const activeShop = shopOf(state.selectedShopId);
+            if (activeShop && userObj.gst) {
+              activeShop.gst = userObj.gst;
+              activeShop.gstLabel = 'Verified · ' + (userObj.gstInfo?.stateName || 'India');
+            }
+            syncShopComposerDefaults();
+          } else {
+            state.custSubView = 'deals';
+          }
+
+          syncAppView();
+          toast(
+            userObj.role === 'shop'
+              ? `Opened Partner Console for ${shopOf(state.selectedShopId)?.name || 'your shop'}.`
+              : `Welcome, ${userObj.name}. Showing closest empty chairs.`
+          );
+        }
+
+        function requestOwnerSignIn(userObj, shopId) {
+          const targetShop = shopOf(shopId);
+          if (userObj.gst || (targetShop && targetShop.gst && targetShop.gst !== 'verified')) {
+            if (!userObj.gst && targetShop && targetShop.gst) {
+              userObj.gst = targetShop.gst;
+              userObj.gstInfo = { stateName: 'Madhya Pradesh', entityType: 'Registered Business', pan: targetShop.gst.slice(2, 12) };
+            }
+            finishSignIn(userObj, shopId);
+            return;
+          }
+          state.pendingOwnerSignIn = { userObj, shopId };
+          $('gstGateInput').value = '';
+          setBanner($('gstGateFeedback'), '', '');
+          $('gstGateModal').classList.add('open');
+          $('gstGateInput').focus();
+        }
+
+        function signOutToGateway(preferredRole) {
+          state.user = null;
+          state.pendingOtp = '';
+          state.pendingPhone = '';
+          state.signInShopQuery = '';
+          state.signInMatchedShopId = null;
+          if (preferredRole === 'customer' || preferredRole === 'shop') {
+            state.signInRole = preferredRole;
+          }
+          closeAllModals();
+          syncAppView();
+        }
+
+        // GATEWAY RENDERING
+        function renderGateway() {
+          const liveDealsCount = deals.filter((d) => d.ends > now() && d.seats > 0).length;
+          $('heroLiveDeals').textContent = String(liveDealsCount);
+          $('heroShopCount').textContent = String(shops.length);
+
+          const isShop = state.signInRole === 'shop';
+          const isGoogle = state.authMode === 'google';
+
+          $('chooseCustomerBtn').classList.toggle('selected-customer', !isShop);
+          $('chooseCustomerBtn').setAttribute('aria-checked', String(!isShop));
+          $('custRoleState').textContent = !isShop ? 'Selected' : 'Deals & account';
+
+          $('chooseShopBtn').classList.toggle('selected-shop', isShop);
+          $('chooseShopBtn').setAttribute('aria-checked', String(isShop));
+          $('shopRoleState').textContent = isShop ? 'Selected' : 'Partner console';
+
+          $('gatewayAuthCard').classList.toggle('shop-accent', isShop);
+
+          const matched = findShopByQuery(state.signInShopQuery);
+          const isNewTyped = Boolean(state.signInShopQuery.trim() && !matched);
+
+          const shopPickerHtml = isShop
+            ? `
+              <div class="shop-picker-box">
+                <div class="inline-row" style="justify-content: space-between; margin-bottom: 6px;">
+                  <label for="signInShopInput" class="field-label" style="margin: 0;">Which shop are you managing?</label>
+                  <button type="button" id="clearSignInShopBtn" class="text-btn" style="display: ${state.signInShopQuery ? 'inline' : 'none'};">Clear</button>
+                </div>
+                <div class="typeahead-wrap">
+                  <input
+                    type="text"
+                    id="signInShopInput"
+                    class="input"
+                    placeholder="Type your shop name or pick from list..."
+                    value="${esc(state.signInShopQuery)}"
+                    autocomplete="off"
+                    maxlength="50"
+                  />
+                  <div id="signInShopList" class="typeahead-list" role="listbox"></div>
+                </div>
+                <div id="signInShopHint" class="match-hint ${matched ? 'ok' : isNewTyped ? 'new' : ''}">
+                  ${
+                    matched
+                      ? `Existing shop selected: ${esc(matched.name)} (${esc(catName(matched.cat))} · ${esc(matched.area)})`
+                      : isNewTyped
+                      ? `New shop "${esc(state.signInShopQuery.trim())}" will be registered on sign-in.`
+                      : 'Type a new shop name or tap here to pick an existing shop.'
+                  }
+                </div>
+                <div id="signInNewShopFields" style="display: ${isNewTyped ? 'grid' : 'none'}; margin-top: 10px;" class="grid-2">
+                  <select id="signInNewCat" class="select" aria-label="Shop category">
+                    ${CATS.slice(1)
+                      .map(([k, l]) => `<option value="${k}" ${state.signInNewCat === k ? 'selected' : ''}>${esc(l)}</option>`)
+                      .join('')}
+                  </select>
+                  <input
+                    type="text"
+                    id="signInNewArea"
+                    class="input"
+                    placeholder="Area (e.g. Main Market)"
+                    value="${esc(state.signInNewArea)}"
+                    maxlength="50"
+                  />
+                </div>
+              </div>
+            `
+            : '';
+
+          const quickAccounts = isShop
+            ? [
+                { name: 'Raja Verma', email: 'owner@royalcuts.in', shopId: 1, color: '#c82333' },
+                { name: 'Ananya Joshi', email: 'owner@glowsalon.in', shopId: 3, color: '#157f4b' },
+              ]
+            : [
+                { name: 'Aarav Sharma', email: 'aarav.sharma@gmail.com', color: '#1a4b9c' },
+                { name: 'Riya Verma', email: 'riya.verma@gmail.com', color: '#157f4b' },
+              ];
+
+          $('gatewayFormMount').innerHTML = `
+            <h2 class="card-title">${isShop ? 'Shop Owner sign in' : 'Customer sign in'}</h2>
+            <p class="card-sub">
+              ${
+                isShop
+                  ? 'Enter your Partner Console to manage live chairs, redemptions, and GST.'
+                  : 'Sign in with Google or mobile OTP to claim deals and save favorite spots.'
+              }
+            </p>
+
+            ${shopPickerHtml}
+
+            <div class="segmented" role="tablist">
+              <button type="button" class="seg-btn ${isGoogle ? 'active' : ''}" data-auth="google">Google account</button>
+              <button type="button" class="seg-btn ${!isGoogle ? 'active' : ''}" data-auth="mobile">Mobile OTP</button>
+            </div>
+
+            ${
+              isGoogle
+                ? `
+                  <div class="quick-account-list">
+                    ${quickAccounts
+                      .map(
+                        (a) => `
+                          <button type="button" class="quick-account-btn" data-quick="${esc(a.name)}|${esc(a.email)}|${a.shopId || ''}">
+                            <span class="avatar-badge" style="background: ${a.color}; width: 32px; height: 32px; font-size: 0.86rem;">${esc(a.name[0])}</span>
+                            <div>
+                              <div class="quick-account-name">${esc(a.name)}</div>
+                              <div class="quick-account-email">${esc(a.email)}</div>
+                            </div>
+                          </button>
+                        `
+                      )
+                      .join('')}
+                  </div>
+
+                  <hr class="divider-line" />
+
+                  <form id="googleSignForm" class="form-stack">
+                    <div>
+                      <label for="gName" class="field-label">Your name</label>
+                      <input type="text" id="gName" class="input" placeholder="${isShop ? 'Shop owner name' : 'Your full name'}" maxlength="40" required />
+                    </div>
+                    <div>
+                      <label for="gEmail" class="field-label">Google email</label>
+                      <input type="email" id="gEmail" class="input" placeholder="you@gmail.com" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                      ${isShop ? 'Open Shop Partner Console' : 'Continue to Deals'}
+                    </button>
+                  </form>
+                `
+                : `
+                  <form id="mobileSignForm" class="form-stack">
+                    <div>
+                      <label for="mName" class="field-label">Your name</label>
+                      <input type="text" id="mName" class="input" placeholder="${isShop ? 'Shop owner name' : 'Your name'}" value="${esc(state.pendingPhone ? (isShop ? 'Shop Owner' : 'Customer') : '')}" maxlength="40" />
+                    </div>
+                    <div>
+                      <label for="mPhone" class="field-label">Mobile number</label>
+                      <div class="inline-row">
+                        <span class="prefix-box tabular">+91</span>
+                        <input type="tel" id="mPhone" class="input tabular" placeholder="9876543210" maxlength="10" value="${esc(state.pendingPhone)}" ${state.pendingOtp ? 'readonly' : ''} required />
+                      </div>
+                    </div>
+                    ${
+                      state.pendingOtp
+                        ? `
+                          <div class="status-banner show info tabular" style="margin-top: 0;">
+                            Verification OTP for +91 ${esc(state.pendingPhone)}: <strong>${esc(state.pendingOtp)}</strong>
+                          </div>
+                          <div>
+                            <label for="mOtp" class="field-label">Enter 4-digit OTP</label>
+                            <input type="text" id="mOtp" class="input tabular" inputmode="numeric" maxlength="4" placeholder="1234" required />
+                          </div>
+                          <button type="submit" class="btn btn-primary btn-full">
+                            ${isShop ? 'Verify & open Partner Console' : 'Verify & browse deals'}
+                          </button>
+                          <button type="button" id="mChangeBtn" class="btn btn-secondary btn-full">Change number</button>
+                        `
+                        : `<button type="submit" class="btn btn-primary btn-full">Send OTP</button>`
+                    }
+                  </form>
+                `
+            }
+
+            ${
+              !isShop
+                ? `<div style="text-align: center; margin-top: 14px;">
+                    <button type="button" id="guestBrowseBtn" class="text-btn" style="color: var(--muted);">Browse deals as guest</button>
+                  </div>`
+                : ''
+            }
+            <div id="gatewayError" class="status-banner" role="status"></div>
+          `;
+
+          const errEl = $('gatewayError');
+
+          // Bind typeable shop field
+          const shopInput = $('signInShopInput');
+          const shopList = $('signInShopList');
+          const shopHint = $('signInShopHint');
+          const newFields = $('signInNewShopFields');
+          const clearBtn = $('clearSignInShopBtn');
+
+          function syncSignInShopUI(openList) {
+            if (!shopInput) return;
+            const raw = shopInput.value;
+            const trimmed = raw.trim();
+            state.signInShopQuery = raw;
+            if (clearBtn) clearBtn.style.display = raw ? 'inline' : 'none';
+
+            const exact = findShopByQuery(trimmed);
+            state.signInMatchedShopId = exact ? exact.id : null;
+
+            if (shopHint) {
+              shopHint.className = 'match-hint ' + (exact ? 'ok' : trimmed ? 'new' : '');
+              shopHint.textContent = exact
+                ? `Existing shop selected: ${exact.name} (${catName(exact.cat)} · ${exact.area})`
+                : trimmed
+                ? `New shop "${trimmed}" will be registered on sign-in.`
+                : 'Type a new shop name or tap here to pick an existing shop.';
+            }
+
+            if (newFields) newFields.style.display = trimmed && !exact ? 'grid' : 'none';
+
+            if (shopList) {
+              const lower = trimmed.toLowerCase();
+              const hits = shops.filter(
+                (s) =>
+                  !lower ||
+                  s.name.toLowerCase().includes(lower) ||
+                  catName(s.cat).toLowerCase().includes(lower) ||
+                  s.area.toLowerCase().includes(lower)
+              );
+              if (openList && hits.length) {
+                shopList.innerHTML = hits
+                  .map(
+                    (s) => `
+                      <button type="button" class="typeahead-item" data-pick="${s.id}">
+                        <span class="typeahead-name">${esc(s.name)}</span>
+                        <span class="typeahead-meta">${esc(catName(s.cat))} · ${esc(s.area)}</span>
+                      </button>
+                    `
+                  )
+                  .join('');
+                shopList.classList.add('open');
+                shopList.querySelectorAll('[data-pick]').forEach((item) => {
+                  item.addEventListener('pointerdown', (ev) => {
+                    ev.preventDefault();
+                    const picked = shopOf(item.getAttribute('data-pick'));
+                    if (picked) {
+                      shopInput.value = picked.name;
+                      state.signInShopQuery = picked.name;
+                      state.signInMatchedShopId = picked.id;
+                      syncSignInShopUI(false);
+                    }
+                  });
+                });
+              } else {
+                shopList.classList.remove('open');
+              }
+            }
+          }
+
+          if (shopInput) {
+            shopInput.addEventListener('focus', () => syncSignInShopUI(true));
+            shopInput.addEventListener('input', () => syncSignInShopUI(true));
+            shopInput.addEventListener('blur', () => setTimeout(() => shopList && shopList.classList.remove('open'), 130));
+          }
+          if (clearBtn && shopInput) {
+            clearBtn.addEventListener('click', () => {
+              shopInput.value = '';
+              state.signInShopQuery = '';
+              state.signInMatchedShopId = null;
+              syncSignInShopUI(true);
+              shopInput.focus();
+            });
+          }
+          if ($('signInNewCat')) {
+            $('signInNewCat').addEventListener('change', (e) => {
+              state.signInNewCat = e.target.value;
+            });
+          }
+          if ($('signInNewArea')) {
+            $('signInNewArea').addEventListener('input', (e) => {
+              state.signInNewArea = e.target.value;
+            });
+          }
+
+          $('gatewayFormMount').querySelectorAll('[data-auth]').forEach((b) =>
+            b.addEventListener('click', () => {
+              state.authMode = b.getAttribute('data-auth');
+              state.pendingOtp = '';
+              renderGateway();
+            })
+          );
+
+          $('gatewayFormMount').querySelectorAll('[data-quick]').forEach((b) =>
+            b.addEventListener('click', () => {
+              const [name, email, presetId] = b.getAttribute('data-quick').split('|');
+              const u = { name, via: email, role: state.signInRole, guest: false };
+              if (isShop) {
+                const typed = shopInput ? shopInput.value.trim() : '';
+                const shopId = typed ? resolveTypedShopForSignIn() : Number(presetId) || state.selectedShopId;
+                requestOwnerSignIn(u, shopId);
+              } else {
+                finishSignIn(u, null);
+              }
+            })
+          );
+
+          if ($('googleSignForm')) {
+            $('googleSignForm').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const name = $('gName').value.trim();
+              const email = $('gEmail').value.trim();
+              if (!name || !email) return;
+              const u = { name, via: email, role: state.signInRole, guest: false };
+              if (isShop) {
+                const shopId = resolveTypedShopForSignIn();
+                if (!shopId) {
+                  setBanner(errEl, 'Type your shop name or pick one from the list above.', 'err');
+                  shopInput && shopInput.focus();
+                  return;
+                }
+                requestOwnerSignIn(u, shopId);
+              } else {
+                finishSignIn(u, null);
+              }
+            });
+          }
+
+          if ($('mobileSignForm')) {
+            if ($('mChangeBtn')) {
+              $('mChangeBtn').addEventListener('click', () => {
+                state.pendingOtp = '';
+                renderGateway();
+              });
+            }
+            $('mobileSignForm').addEventListener('submit', (e) => {
+              e.preventDefault();
+              const phone = $('mPhone').value.replace(/\D/g, '');
+              const nameVal = $('mName').value.trim() || (isShop ? 'Shop Owner' : 'Customer');
+              if (!state.pendingOtp) {
+                if (!/^[6-9]\d{9}$/.test(phone)) {
+                  setBanner(errEl, 'Enter a valid 10-digit Indian mobile number.', 'err');
+                  return;
+                }
+                state.pendingPhone = phone;
+                state.pendingOtp = String(Math.floor(1000 + Math.random() * 9000));
+                renderGateway();
+                return;
+              }
+              if ($('mOtp').value.trim() !== state.pendingOtp) {
+                setBanner(errEl, 'OTP does not match. Check the verification code above.', 'err');
+                return;
+              }
+              const u = { name: nameVal, via: '+91 ' + state.pendingPhone, role: state.signInRole, guest: false };
+              if (isShop) {
+                const shopId = resolveTypedShopForSignIn();
+                if (!shopId) {
+                  setBanner(errEl, 'Type your shop name or pick one from the list above.', 'err');
+                  shopInput && shopInput.focus();
+                  return;
+                }
+                requestOwnerSignIn(u, shopId);
+              } else {
+                finishSignIn(u, null);
+              }
+            });
+          }
+
+          if ($('guestBrowseBtn')) {
+            $('guestBrowseBtn').addEventListener('click', () => {
+              finishSignIn({ name: 'Guest', via: 'Guest session', role: 'customer', guest: true }, null);
+            });
+          }
+        }
+
+        $('chooseCustomerBtn').addEventListener('click', () => {
+          state.signInRole = 'customer';
+          state.pendingOtp = '';
+          renderGateway();
+        });
+
+        $('chooseShopBtn').addEventListener('click', () => {
+          state.signInRole = 'shop';
+          state.pendingOtp = '';
+          renderGateway();
+        });
+
+        // CUSTOMER WORKSPACE RENDERING
+        function renderCustomerDeals() {
+          $('locLabel').textContent = state.here.name;
+          $('locSub').textContent = state.here.sub;
+
+          $('catBar').innerHTML = CATS.map(
+            ([k, l]) => `<button type="button" class="filter-btn" data-cat="${k}" aria-pressed="${state.cat === k}">${esc(l)}</button>`
+          ).join('');
+          $('catBar')
+            .querySelectorAll('[data-cat]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                state.cat = b.getAttribute('data-cat');
+                renderCustomerDeals();
+              })
+            );
+
+          $('filterBar').innerHTML = FILTERS.map(
+            ([k, l]) => `<button type="button" class="filter-btn" data-flt="${k}" aria-pressed="${state.filter === k}">${esc(l)}</button>`
+          ).join('');
+          $('filterBar')
+            .querySelectorAll('[data-flt]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                state.filter = b.getAttribute('data-flt');
+                renderCustomerDeals();
+              })
+            );
+
+          const live = deals
+            .filter((d) => d.ends > now() && d.seats > 0)
+            .filter((d) => state.cat === 'all' || catOf(d) === state.cat)
+            .filter((d) => {
+              if (!state.q) return true;
+              const s = shopOf(d.shop);
+              return (s.name + ' ' + d.svc + ' ' + s.area + ' ' + catName(catOf(d))).toLowerCase().includes(state.q);
+            })
+            .filter((d) => {
+              const s = shopOf(d.shop);
+              if (state.filter === 'near') return s.km <= 1;
+              if (state.filter === 'saved') return state.favs.has(d.shop);
+              if (state.filter === 'zero') return s.wait === 0 && !s.paused;
+              if (state.filter === 'half') return d.off >= 40;
+              return true;
+            })
+            .sort((a, b) => {
+              const sa = shopOf(a.shop);
+              const sb = shopOf(b.shop);
+              if (state.sort === 'off') return b.off - a.off;
+              if (state.sort === 'end') return a.ends - b.ends;
+              if (state.sort === 'rate') return avgRating(b.shop) - avgRating(a.shop);
+              if (state.sort === 'price') return a.price * (100 - a.off) - b.price * (100 - b.off);
+              return sa.km - sb.km;
+            });
+
+          $('dealsCountText').textContent = `${live.length} live offer${live.length === 1 ? '' : 's'}`;
+
+          if (!live.length) {
+            $('dealsGrid').innerHTML = `
+              <div class="empty-box">
+                <div style="font-weight: 700; color: var(--ink); margin-bottom: 4px;">No matching offers right now</div>
+                <div>Try clearing a filter or searching another category. New slots appear as soon as shops post them.</div>
+              </div>
+            `;
+            return;
+          }
+
+          $('dealsGrid').innerHTML = live
+            .map((d) => {
+              const s = shopOf(d.shop);
+              const f = Boolean(state.friendOn[d.id] && d.seats >= 2 && !s.paused);
+              const eff = Math.min(80, d.off + (f ? FRIEND_OFF : 0));
+              const unitPay = Math.round((d.price * (100 - eff)) / 100);
+              const totalPay = f ? unitPay * 2 : unitPay;
+              const totalOld = f ? d.price * 2 : d.price;
+              const w = waitInfo(s.wait, s.paused);
+              const isFav = state.favs.has(s.id);
+              const left = d.ends - now();
+              const waLink =
+                'https://wa.me/?text=' +
+                encodeURIComponent(`${s.name}: ${d.svc} for ₹${unitPay} (${d.off}% off). Only ${d.seats} seat(s) left on Khali Kursi.`);
+
+              return `
+                <article class="deal-card ${s.paused ? 'paused' : ''}">
+                  <div class="deal-top">
+                    <div>
+                      <div class="deal-shop-row">
+                        <h3 class="deal-shop-name">${esc(s.name)}</h3>
+                        <button type="button" class="heart-btn" data-fav="${s.id}" aria-pressed="${isFav}" aria-label="Save ${esc(s.name)}">${isFav ? '♥' : '♡'}</button>
+                      </div>
+                      <div class="deal-meta-line">
+                        ${esc(catName(s.cat))} · <span class="tabular">${s.km} km</span> · ~${esc(etaText(s.km))} · ${esc(s.area)}${s.gst ? ' · GST verified' : ''}
+                      </div>
+                    </div>
+                    <div class="deal-discount-block">
+                      <div class="deal-discount-num tabular">${eff}%</div>
+                      <div class="deal-discount-lbl">OFF</div>
+                    </div>
+                  </div>
+
+                  <div class="deal-middle">
+                    <div>
+                      <div class="deal-service">${esc(d.svc)}</div>
+                      <div class="deal-wait ${w.cls}">${esc(w.text)}</div>
+                    </div>
+                    <div class="deal-price-col">
+                      <div>
+                        <span class="deal-price-old tabular">₹${totalOld}</span>
+                        <span class="deal-price-now tabular">₹${totalPay}</span>
+                      </div>
+                      <div class="deal-seats tabular">${f ? 'Total for 2 · ' : ''}${d.seats} seat${d.seats === 1 ? '' : 's'} left</div>
+                    </div>
+                  </div>
+
+                  ${
+                    d.seats >= 2 && !s.paused
+                      ? `
+                        <label class="friend-toggle">
+                          <input type="checkbox" data-friend="${d.id}" ${f ? 'checked' : ''} />
+                          <span>Bring a friend: extra 10% off (takes 2 seats)</span>
+                        </label>
+                      `
+                      : ''
+                  }
+
+                  <div class="deal-footer">
+                    <div class="deal-footer-left">
+                      <span class="countdown-text tabular ${left < 5 * 60000 ? 'low' : ''}" data-end="${d.ends}">Ends in ${fmtTimer(left)}</span>
+                      <div class="deal-links">
+                        <button type="button" class="text-btn" data-info="${s.id}">${esc(ratingLabel(s.id))}</button>
+                        <span aria-hidden="true">·</span>
+                        <a class="text-btn" href="${waLink}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                      </div>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-book="${d.id}" ${s.paused ? 'disabled' : ''}>
+                      ${s.paused ? 'Shop is full' : isGuest() ? 'Sign in to book' : f ? 'Book 2 seats' : 'Book this seat'}
+                    </button>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          $('dealsGrid')
+            .querySelectorAll('[data-book]')
+            .forEach((b) => b.addEventListener('click', () => bookDeal(Number(b.getAttribute('data-book')))));
+          $('dealsGrid')
+            .querySelectorAll('[data-friend]')
+            .forEach((c) =>
+              c.addEventListener('change', () => {
+                state.friendOn[Number(c.getAttribute('data-friend'))] = c.checked;
+                renderCustomerDeals();
+              })
+            );
+          $('dealsGrid')
+            .querySelectorAll('[data-fav]')
+            .forEach((b) => b.addEventListener('click', () => toggleFav(Number(b.getAttribute('data-fav')))));
+          $('dealsGrid')
+            .querySelectorAll('[data-info]')
+            .forEach((b) => b.addEventListener('click', () => openInfoModal(Number(b.getAttribute('data-info')))));
+        }
+
+        function toggleFav(shopId) {
+          if (state.favs.has(shopId)) {
+            state.favs.delete(shopId);
+            toast('Removed from saved shops.');
+          } else {
+            state.favs.add(shopId);
+            toast('Saved to your shops.');
+          }
+          if (state.custSubView === 'deals') renderCustomerDeals();
+          else renderCustomerAccount();
+        }
+
+        function bookDeal(dealId) {
+          if (isGuest()) {
+            toast('Sign in with Google or mobile OTP to book a seat.');
+            signOutToGateway('customer');
+            return;
+          }
+          if ((state.noShows[state.user.name] || 0) >= 3) {
+            toast('Booking is paused after 3 no-shows. Contact a shop to reset.');
+            return;
+          }
+          const d = deals.find((x) => x.id === dealId);
+          if (!d || d.seats < 1 || d.ends <= now() || shopOf(d.shop).paused) {
+            toast('That seat is no longer available.');
+            renderCustomerDeals();
+            return;
+          }
+          const f = Boolean(state.friendOn[dealId] && d.seats >= 2);
+          const people = f ? 2 : 1;
+          const eff = Math.min(80, d.off + (f ? FRIEND_OFF : 0));
+          const unitPay = Math.round((d.price * (100 - eff)) / 100);
+          const totalPay = unitPay * people;
+          const saved = d.price * people - totalPay;
+
+          d.seats -= people;
+          state.claims += people;
+          state.friendOn[dealId] = false;
+
+          let pin;
+          do {
+            pin = String(Math.floor(1000 + Math.random() * 9000));
+          } while (state.bookings.some((b) => b.pin === pin));
+
+          const due = Math.max(d.ends, now() + 15 * 60000);
+          const booking = {
+            pin,
+            by: state.user.name,
+            shop: d.shop,
+            svc: d.svc,
+            people,
+            amount: totalPay,
+            saved,
+            status: 'booked',
+            at: now(),
+            due,
+            win: due - now(),
+            deal: d.id,
+          };
+          state.bookings.push(booking);
+
+          renderTopNav();
+          renderCustomerDeals();
+          openTicketModal(booking);
+        }
+
+        function openTicketModal(booking) {
+          const s = shopOf(booking.shop);
+          state.lastTicketShopId = booking.shop;
+          $('ticketTitle').textContent = booking.status === 'redeemed' ? 'Redeemed ticket' : 'Seat booked';
+          $('ticketMeta').textContent = `${s.name} · ${booking.svc}${booking.people > 1 ? ' · 2 people' : ''} · Arrive by ${fmtClock(booking.due)}`;
+          $('ticketPin').textContent = booking.pin;
+          drawQrCode(booking.pin);
+          $('ticketModal').classList.add('open');
+          $('ticketCloseBtn').focus();
+        }
+
+        function drawQrCode(pin) {
+          const wrap = $('ticketQrWrap');
+          wrap.innerHTML = '';
+          try {
+            if (typeof window.qrcode !== 'function') throw new Error('QR library unavailable');
+            const q = window.qrcode(0, 'M');
+            q.addData('KHALIKURSI:' + pin);
+            q.make();
+            const n = q.getModuleCount();
+            let path = '';
+            for (let r = 0; r < n; r++) {
+              for (let c = 0; c < n; c++) {
+                if (q.isDark(r, c)) path += `M${c},${r}h1v1h-1z`;
+              }
+            }
+            wrap.innerHTML = `
+              <svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="Booking QR code">
+                <rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#ffffff"/>
+                <path d="${path}" fill="#111827"/>
+              </svg>
+              <div class="list-row-meta tabular" style="margin-top: 8px;">KHALIKURSI:${esc(pin)}</div>
+            `;
+          } catch {
+            wrap.innerHTML = `<div class="list-row-meta">QR preview unavailable offline — read the 4-digit PIN below at the counter.</div>`;
+          }
+        }
+
+        function cancelBooking(pin) {
+          const b = state.bookings.find((x) => x.pin === pin);
+          if (!b || b.status !== 'booked') return;
+          b.status = 'cancelled';
+          const d = deals.find((x) => x.id === b.deal);
+          if (d) d.seats += b.people;
+          state.claims = Math.max(0, state.claims - b.people);
+          renderTopNav();
+          renderCustomerAccount();
+          toast('Booking cancelled. The seat is open again.');
+        }
+
+        function matchAlerts() {
+          return deals
+            .filter(
+              (d) =>
+                d.ends > now() &&
+                d.seats > 0 &&
+                !shopOf(d.shop).paused &&
+                shopOf(d.shop).km <= state.alertPrefs.km &&
+                (state.alertPrefs.cat === 'all' || catOf(d) === state.alertPrefs.cat)
+            )
+            .sort((a, b) => b.off - a.off);
+        }
+
+        function renderCustomerAccount() {
+          const me = state.user ? state.user.name : '';
+          const mine = state.bookings.filter((b) => b.by === me);
+          const done = mine.filter((b) => b.status === 'redeemed');
+          const totalSaved = done.reduce((acc, b) => acc + (b.saved || 0), 0);
+          const stamps = done.length % 5;
+
+          $('accSaved').textContent = '₹' + totalSaved.toLocaleString('en-IN');
+          $('accVisits').textContent = String(done.length);
+          $('accStamp').textContent = `${stamps}/5`;
+          $('accStampTrack').innerHTML = [0, 1, 2, 3, 4]
+            .map((i) => `<span class="stamp-slot ${i < stamps ? 'filled' : ''}"></span>`)
+            .join('');
+
+          $('accBookingsList').innerHTML = mine.length
+            ? mine
+                .slice()
+                .reverse()
+                .map((b) => {
+                  const s = shopOf(b.shop);
+                  const sub =
+                    b.status === 'booked'
+                      ? `Arrive by ${fmtClock(b.due)} · ₹${b.amount}`
+                      : b.status === 'redeemed'
+                      ? `Redeemed · Saved ₹${b.saved || 0}`
+                      : b.status === 'noshow'
+                      ? 'Missed visit'
+                      : 'Cancelled';
+                  return `
+                    <div class="list-row">
+                      <div>
+                        <div class="list-row-title">${esc(s.name)} · ${esc(b.svc)}</div>
+                        <div class="list-row-meta">${b.people} ${b.people > 1 ? 'people' : 'person'} · ${esc(sub)}</div>
+                      </div>
+                      <div class="inline-row">
+                        ${
+                          b.status === 'booked'
+                            ? `<button type="button" class="btn btn-secondary btn-sm" data-show-qr="${b.pin}">Show QR</button>
+                               <button type="button" class="btn btn-ghost btn-sm" data-cancel-pin="${b.pin}">Cancel</button>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<div class="list-row-meta">No bookings yet. Claim an empty chair from the Deals tab.</div>';
+
+          $('accBookingsList')
+            .querySelectorAll('[data-show-qr]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                const bk = state.bookings.find((x) => x.pin === b.getAttribute('data-show-qr'));
+                if (bk) openTicketModal(bk);
+              })
+            );
+          $('accBookingsList')
+            .querySelectorAll('[data-cancel-pin]')
+            .forEach((b) => b.addEventListener('click', () => cancelBooking(b.getAttribute('data-cancel-pin'))));
+
+          $('accFavsList').innerHTML = state.favs.size
+            ? [...state.favs]
+                .map((id) => {
+                  const s = shopOf(id);
+                  return `
+                    <div class="list-row">
+                      <div>
+                        <div class="list-row-title">${esc(s.name)}</div>
+                        <div class="list-row-meta">${esc(catName(s.cat))} · ${s.km} km · ${esc(s.area)}</div>
+                      </div>
+                      <button type="button" class="btn btn-ghost btn-sm" data-unfav="${id}">Remove</button>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<div class="list-row-meta">Tap the heart on any shop in Deals to keep it here.</div>';
+
+          $('accFavsList')
+            .querySelectorAll('[data-unfav]')
+            .forEach((b) => b.addEventListener('click', () => toggleFav(Number(b.getAttribute('data-unfav')))));
+
+          $('prefCat').innerHTML = CATS.map(
+            ([k, l]) => `<option value="${k}" ${state.alertPrefs.cat === k ? 'selected' : ''}>${k === 'all' ? 'Anything' : esc(l)}</option>`
+          ).join('');
+          $('prefDays').value = state.alertPrefs.days;
+          $('prefSlot').value = state.alertPrefs.slot;
+          $('prefKm').value = String(state.alertPrefs.km);
+
+          const dn = { weekdays: 'weekdays', weekends: 'weekends', all: 'every day' };
+          const sl = { any: 'any time', '11-15': '11 AM–3 PM', '15-18': '3 PM–6 PM', '18-21': '6 PM–9 PM' };
+          $('prefSummary').textContent = `Active window: ${dn[state.alertPrefs.days]}, ${sl[state.alertPrefs.slot]}, within ${
+            state.alertPrefs.km >= 30 ? 'any distance' : state.alertPrefs.km + ' km'
+          }, ${state.alertPrefs.cat === 'all' ? 'all categories' : catName(state.alertPrefs.cat)}.`;
+
+          const matches = matchAlerts().slice(0, 3);
+          $('prefMatches').innerHTML = matches.length
+            ? `<div style="margin-top: 4px;">
+                <span class="field-label">Matching right now</span>
+                ${matches
+                  .map(
+                    (d) => `
+                      <div class="list-row">
+                        <div>
+                          <div class="list-row-title">${esc(shopOf(d.shop).name)}</div>
+                          <div class="list-row-meta">${esc(d.svc)} · ${shopOf(d.shop).km} km</div>
+                        </div>
+                        <strong class="tabular" style="color: var(--red-text);">${d.off}% off</strong>
+                      </div>
+                    `
+                  )
+                  .join('')}
+              </div>`
+            : '<div class="list-row-meta">No deals match your exact free window right now.</div>';
+        }
+
+        // SHOP PARTNER CONSOLE RENDERING
+        function slotOfHour(ts) {
+          const h = new Date(ts).getHours();
+          return SLOTS.findIndex((s) => h >= s[2] && h < s[3]);
+        }
+
+        function computeSlotData(shop) {
+          const live = state.bookings.filter((b) => b.shop === shop.id && b.status !== 'cancelled');
+          const today = SLOTS.map(() => 0);
+          live.forEach((b) => {
+            const idx = slotOfHour(b.at || now());
+            if (idx >= 0) today[idx] += b.people;
+          });
+          const tot = SLOTS.map((_, i) => 2 + ((shop.id * 3 + i * 5) % 7) + today[i] * 2);
+          const mx = Math.max(...tot);
+          return { tot, mx, best: tot.indexOf(mx), weak: tot.indexOf(Math.min(...tot)), live };
+        }
+
+        function syncShopComposerDefaults() {
+          const s = shopOf(state.selectedShopId);
+          if (!s) return;
+          const presets = QUICK_PRESETS[s.cat] || QUICK_PRESETS.barber;
+          if (presets && presets.length) {
+            $('offerSvcInput').value = presets[0][0];
+            $('offerPriceInput').value = presets[0][1];
+          }
+        }
+
+        function renderShopConsole() {
+          const s = shopOf(state.selectedShopId) || shops[0];
+          state.selectedShopId = s.id;
+
+          $('partnerShopName').textContent = s.name;
+          $('partnerShopMeta').textContent = `${catName(s.cat)} · ${s.area} · ${
+            s.gst ? 'GST verified' : 'GST unverified'
+          }${s.paused ? ' · Offers paused' : ''}`;
+          $('partnerShopSearch').value = s.name;
+
+          const totalNoShows = state.bookings.filter((b) => b.status === 'noshow').reduce((t, b) => t + b.people, 0);
+          $('kpiPosted').textContent = String(state.posted);
+          $('kpiBooked').textContent = String(state.claims);
+          $('kpiShowed').textContent = String(state.showed);
+          $('kpiNoShows').textContent = String(totalNoShows);
+          $('kpiRevenue').textContent = '₹' + state.revenue.toLocaleString('en-IN');
+          $('kpiComm').textContent = '₹' + (state.showed * COMMISSION).toLocaleString('en-IN');
+
+          // Kill-switch
+          $('killCard').classList.toggle('resumed-state', s.paused);
+          $('killDesc').textContent = s.paused
+            ? `${s.name} is paused. Customers see "Shop is full" and cannot book until you resume.`
+            : `Walk-ins filled up at ${s.name}? One tap pauses all live offers and sets wait to 25 min.`;
+          $('killBtn').textContent = s.paused ? 'Resume offers' : "Stop: we're full";
+          $('killBtn').className = s.paused ? 'btn btn-success' : 'btn btn-danger';
+          $('postOfferBtn').disabled = s.paused;
+          $('postOfferBtn').textContent = s.paused ? 'Resume offers to post' : 'Post offer now';
+
+          // Crowd meter
+          $('crowdSeg')
+            .querySelectorAll('[data-wait]')
+            .forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-wait')) === s.wait));
+
+          // Seats & Discount segmented states
+          $('seatsSeg')
+            .querySelectorAll('[data-seats]')
+            .forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-seats')) === state.formSeats));
+          $('discountSeg')
+            .querySelectorAll('[data-off]')
+            .forEach((b) => b.classList.toggle('active', Number(b.getAttribute('data-off')) === state.formOff));
+
+          // Quick service presets
+          const presets = QUICK_PRESETS[s.cat] || QUICK_PRESETS.barber;
+          $('quickPresetBar').innerHTML = presets
+            .map(([n, p], idx) => `<button type="button" class="filter-btn" data-preset="${idx}">${esc(n)} · ₹${p}</button>`)
+            .join('');
+          $('quickPresetBar')
+            .querySelectorAll('[data-preset]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                const [n, p] = presets[Number(b.getAttribute('data-preset'))];
+                $('offerSvcInput').value = n;
+                $('offerPriceInput').value = p;
+              })
+            );
+
+          renderSmartSuggestion(s);
+          renderShopBookings(s);
+          renderShopAnalytics(s);
+          renderRepeatRules(s);
+          renderShopSetup(s);
+        }
+
+        function renderSmartSuggestion(s) {
+          const box = $('smartSuggestBox');
+          const openSeats = deals
+            .filter((d) => d.shop === s.id && d.ends > now() && d.seats > 0)
+            .reduce((t, d) => t + d.seats, 0);
+
+          if (s.paused || s.wait >= 25) {
+            box.innerHTML = `<div class="suggest-title">Suggestion: skip discounts for now</div><div>${esc(s.name)} looks packed. Walk-ins will fill your chairs at full price.</div>`;
+            return;
+          }
+          if (openSeats >= 4) {
+            box.innerHTML = `<div class="suggest-title">Suggestion: wait before posting more</div><div>You already have ${openSeats} open seats live in the feed.</div>`;
+            return;
+          }
+
+          let off = 40;
+          let seats = 3;
+          let min = 60;
+          let why = 'Your shop is empty right now, so a sharper discount fills chairs quickly.';
+          if (s.wait > 0) {
+            off = 20;
+            seats = 2;
+            min = 30;
+            why = 'A few people are already waiting, so a short light offer is enough.';
+          }
+          const data = computeSlotData(s);
+          const curSlot = slotOfHour(now());
+          if (curSlot >= 0 && curSlot === data.weak) {
+            off = Math.min(50, off + 10);
+            why += ' This is typically a quiet window for your shop.';
+          } else if (curSlot >= 0 && curSlot === data.best) {
+            off = Math.max(20, off - 10);
+            why += ' This is usually your busier window.';
+          }
+
+          box.innerHTML = `
+            <div class="inline-row" style="justify-content: space-between; align-items: flex-start; flex-wrap: wrap;">
+              <div>
+                <div class="suggest-title">Recommended slot: ${off}% off · ${seats} seats · ${min} min</div>
+                <div>${esc(why)}</div>
+              </div>
+              <button type="button" id="applySuggestBtn" class="btn btn-secondary btn-sm">Use suggestion</button>
+            </div>
+          `;
+          $('applySuggestBtn').addEventListener('click', () => {
+            state.formOff = off;
+            state.formSeats = seats;
+            $('offerMinSelect').value = String(min);
+            renderShopConsole();
+            toast('Applied recommended offer settings.');
+          });
+        }
+
+        function renderShopBookings(s) {
+          const list = state.bookings.filter((b) => b.shop === s.id && b.status !== 'cancelled');
+          $('shopBookingsList').innerHTML = list.length
+            ? list
+                .slice()
+                .reverse()
+                .map((b) => {
+                  const statusColor =
+                    b.status === 'redeemed' ? 'var(--green-text)' : b.status === 'noshow' ? 'var(--red-text)' : 'var(--muted)';
+                  const statusLabel =
+                    b.status === 'redeemed'
+                      ? `Redeemed ₹${b.amount}`
+                      : b.status === 'noshow'
+                      ? 'No-show'
+                      : `Waiting · arrive by ${fmtClock(b.due)}`;
+                  return `
+                    <div class="list-row">
+                      <div>
+                        <div class="list-row-title">${esc(b.by)} · ${esc(b.svc)}</div>
+                        <div class="list-row-meta">${b.people} ${b.people > 1 ? 'people' : 'person'}</div>
+                      </div>
+                      <div class="inline-row">
+                        <span class="tabular" style="font-size: 0.84rem; font-weight: 700; color: ${statusColor};">${esc(statusLabel)}</span>
+                        ${
+                          b.status === 'booked'
+                            ? `<button type="button" class="btn btn-ghost btn-sm" data-noshow="${b.pin}">No-show</button>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')
+            : '<div class="list-row-meta">No customer bookings for this shop yet. PINs are never shown here.</div>';
+
+          $('shopBookingsList')
+            .querySelectorAll('[data-noshow]')
+            .forEach((btn) =>
+              btn.addEventListener('click', () => {
+                const bk = state.bookings.find((x) => x.pin === btn.getAttribute('data-noshow'));
+                if (bk) markNoShow(bk, false);
+              })
+            );
+        }
+
+        function renderShopAnalytics(s) {
+          const data = computeSlotData(s);
+          const filled = data.live.filter((b) => b.status !== 'noshow').reduce((t, b) => t + b.people, 0);
+          $('dashSubLine').textContent = `Demand pattern for ${s.name}. Best window highlighted.`;
+          $('dashFilled').textContent = String(filled);
+          $('dashBestSlot').textContent = SLOTS[data.best][0];
+          $('dashBestRange').textContent = 'Peak · ' + SLOTS[data.best][1];
+
+          $('busyBars').innerHTML = data.tot
+            .map(
+              (v, i) => `
+                <div class="bar-col ${i === data.best ? 'best' : ''}">
+                  <span class="bar-val tabular">${v}</span>
+                  <div class="bar-fill" style="height: ${Math.max(12, Math.round((v / data.mx) * 92))}px;"></div>
+                  <span class="bar-lbl">${SLOTS[i][0]}</span>
+                </div>
+              `
+            )
+            .join('');
+        }
+
+        function dayLabel(days) {
+          if (days.length === 5) return 'Every weekday';
+          if (days.length < 3) return days.map((d) => DAYN[d]).join(' & ');
+          return DAYN[days[0]] + ' to ' + DAYN[days[days.length - 1]];
+        }
+
+        function renderRepeatRules(s) {
+          const mine = rules.filter((r) => r.shop === s.id);
+          $('repeatRulesList').innerHTML = mine.length
+            ? mine
+                .map(
+                  (r) => `
+                    <div class="list-row">
+                      <div>
+                        <div class="list-row-title">${esc(dayLabel(r.days))}, ${fmtHmStr(r.from)} – ${fmtHmStr(r.to)}</div>
+                        <div class="list-row-meta">${esc(r.svc)} · ${r.off}% off · ${r.seats} seat${r.seats > 1 ? 's' : ''}${r.on ? '' : ' · Paused'}</div>
+                      </div>
+                      <div class="inline-row">
+                        <button type="button" class="btn btn-secondary btn-sm" data-rpost="${r.id}">Post now</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-rtoggle="${r.id}">${r.on ? 'Pause' : 'Resume'}</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-rdel="${r.id}">Delete</button>
+                      </div>
+                    </div>
+                  `
+                )
+                .join('')
+            : `<div class="list-row-meta">No repeat schedules for ${esc(s.name)} yet.</div>`;
+
+          $('repeatRulesList')
+            .querySelectorAll('[data-rpost]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                const r = rules.find((x) => x.id === Number(b.getAttribute('data-rpost')));
+                if (r) postRuleOffer(r, true);
+              })
+            );
+          $('repeatRulesList')
+            .querySelectorAll('[data-rtoggle]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                const r = rules.find((x) => x.id === Number(b.getAttribute('data-rtoggle')));
+                if (r) {
+                  r.on = !r.on;
+                  renderRepeatRules(s);
+                }
+              })
+            );
+          $('repeatRulesList')
+            .querySelectorAll('[data-rdel]')
+            .forEach((b) =>
+              b.addEventListener('click', () => {
+                rules = rules.filter((x) => x.id !== Number(b.getAttribute('data-rdel')));
+                renderRepeatRules(s);
+              })
+            );
+        }
+
+        function postRuleOffer(r, manual) {
+          const s = shopOf(r.shop);
+          if (s.paused) {
+            if (manual) toast('Offers are paused. Resume offers first.');
+            return;
+          }
+          const [th, tm] = r.to.split(':').map(Number);
+          const endDate = new Date();
+          endDate.setHours(th, tm, 0, 0);
+          const ends = manual ? now() + 60 * 60000 : endDate.getTime();
+          if (ends <= now()) return;
+
+          deals.push({
+            id: state.nextDealId++,
+            shop: r.shop,
+            cat: r.cat,
+            svc: r.svc,
+            price: r.price,
+            off: r.off,
+            seats: r.seats,
+            ends,
+          });
+          state.posted++;
+          r.last = new Date().toDateString();
+          renderShopConsole();
+          toast(manual ? 'Repeat offer posted live now.' : `${s.name}: scheduled weekday offer is now live.`);
+        }
+
+        function runScheduledRules() {
+          const t = new Date();
+          const mins = t.getHours() * 60 + t.getMinutes();
+          const today = t.toDateString();
+          rules.forEach((r) => {
+            if (!r.on || r.last === today || !r.days.includes(t.getDay())) return;
+            const [fh, fm] = r.from.split(':').map(Number);
+            const [th, tm] = r.to.split(':').map(Number);
+            if (mins >= fh * 60 + fm - 30 && mins < th * 60 + tm) {
+              postRuleOffer(r, false);
+            }
+          });
+        }
+
+        function renderShopSetup(s) {
+          $('addShopCat').innerHTML = CATS.slice(1)
+            .map(([k, l]) => `<option value="${k}">${esc(l)}</option>`)
+            .join('');
+
+          const statusBox = $('shopGstStatusBox');
+          if (s.gst && s.gst !== 'verified') {
+            setBanner(statusBox, `Verified GSTIN for ${s.name}: ${s.gst} (${s.gstLabel || 'Verified'})`, 'ok');
+            if (!$('shopGstInput').value) $('shopGstInput').value = s.gst;
+          } else if (s.gst === 'verified') {
+            setBanner(statusBox, `${s.name} is verified. Enter a 15-character GSTIN below to update or re-verify.`, 'info');
+          } else {
+            setBanner(statusBox, `${s.name} does not have a verified GSTIN yet.`, 'err');
+          }
+        }
+
+        function markNoShow(booking, auto) {
+          if (booking.status !== 'booked') return;
+          booking.status = 'noshow';
+          state.noShows[booking.by] = (state.noShows[booking.by] || 0) + 1;
+          if (!auto) toast('Marked as no-show.');
+          if (state.user && state.user.role === 'shop') renderShopConsole();
+          if (state.user && state.user.role === 'customer' && state.custSubView === 'account') renderCustomerAccount();
+        }
+
+        function redeemCustomerPin() {
+          const pin = $('redeemPinInput').value.replace(/\D/g, '').slice(-4);
+          const fb = $('redeemFeedback');
+          if (pin.length !== 4) {
+            setBanner(fb, 'Enter a 4-digit PIN or paste the KHALIKURSI:XXXX QR text.', 'err');
+            return;
+          }
+          const b = state.bookings.find((x) => x.pin === pin);
+          if (!b) {
+            setBanner(fb, `No booking found for PIN ${pin}.`, 'err');
+            return;
+          }
+          if (b.status === 'redeemed') {
+            setBanner(fb, 'This booking was already redeemed.', 'err');
+            return;
+          }
+          if (b.status === 'cancelled') {
+            setBanner(fb, 'This booking was cancelled by the customer.', 'err');
+            return;
+          }
+          if (b.status === 'noshow') {
+            setBanner(fb, 'This booking was marked as a no-show.', 'err');
+            return;
+          }
+          if (b.shop !== state.selectedShopId) {
+            setBanner(fb, `That booking belongs to ${shopOf(b.shop).name}, not the currently selected shop.`, 'err');
+            return;
+          }
+
+          b.status = 'redeemed';
+          state.revenue += b.amount;
+          state.showed += b.people;
+          $('redeemPinInput').value = '';
+          setBanner(fb, `Redeemed ${b.by}'s booking (${b.svc}) — ₹${b.amount} added to extra revenue.`, 'ok');
+          renderShopConsole();
+        }
+
+        // PARTNER BANNER TYPEABLE SHOP SWITCHER
+        function syncPartnerShopSwitcher(openList) {
+          const input = $('partnerShopSearch');
+          const list = $('partnerShopList');
+          const q = input.value.trim().toLowerCase();
+          const hits = shops.filter(
+            (s) => !q || s.name.toLowerCase().includes(q) || catName(s.cat).toLowerCase().includes(q) || s.area.toLowerCase().includes(q)
+          );
+          if (openList && hits.length) {
+            list.innerHTML = hits
+              .map(
+                (s) => `
+                  <button type="button" class="typeahead-item" data-switch-shop="${s.id}">
+                    <span class="typeahead-name">${esc(s.name)}</span>
+                    <span class="typeahead-meta">${esc(catName(s.cat))} · ${esc(s.area)}</span>
+                  </button>
+                `
+              )
+              .join('');
+            list.classList.add('open');
+            list.querySelectorAll('[data-switch-shop]').forEach((item) => {
+              item.addEventListener('pointerdown', (ev) => {
+                ev.preventDefault();
+                state.selectedShopId = Number(item.getAttribute('data-switch-shop'));
+                list.classList.remove('open');
+                syncShopComposerDefaults();
+                renderShopConsole();
+              });
+            });
+          } else {
+            list.classList.remove('open');
+          }
+        }
+
+        $('partnerShopSearch').addEventListener('focus', () => {
+          $('partnerShopSearch').select();
+          syncPartnerShopSwitcher(true);
+        });
+        $('partnerShopSearch').addEventListener('input', () => syncPartnerShopSwitcher(true));
+        $('partnerShopSearch').addEventListener('blur', () => {
+          setTimeout(() => {
+            $('partnerShopList').classList.remove('open');
+            const s = shopOf(state.selectedShopId);
+            if (s) $('partnerShopSearch').value = s.name;
+          }, 130);
+        });
+
+        $('jumpAddShopBtn').addEventListener('click', () => {
+          state.shopSubView = 'setup';
+          syncAppView();
+          $('addShopName').focus();
+        });
+
+        // SHOP CONSOLE EVENT HANDLERS
+        $('killBtn').addEventListener('click', () => {
+          const s = shopOf(state.selectedShopId);
+          s.paused = !s.paused;
+          if (s.paused) s.wait = 25;
+          renderShopConsole();
+          toast(s.paused ? `${s.name} offers paused. No new bookings.` : `${s.name} offers resumed.`);
+        });
+
+        $('crowdSeg')
+          .querySelectorAll('[data-wait]')
+          .forEach((b) =>
+            b.addEventListener('click', () => {
+              const s = shopOf(state.selectedShopId);
+              s.wait = Number(b.getAttribute('data-wait'));
+              renderShopConsole();
+              toast('Crowd meter updated.');
+            })
+          );
+
+        $('seatsSeg')
+          .querySelectorAll('[data-seats]')
+          .forEach((b) =>
+            b.addEventListener('click', () => {
+              state.formSeats = Number(b.getAttribute('data-seats'));
+              renderShopConsole();
+            })
+          );
+
+        $('discountSeg')
+          .querySelectorAll('[data-off]')
+          .forEach((b) =>
+            b.addEventListener('click', () => {
+              state.formOff = Number(b.getAttribute('data-off'));
+              renderShopConsole();
+            })
+          );
+
+        $('postOfferForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const s = shopOf(state.selectedShopId);
+          if (s.paused) {
+            toast('Offers are paused. Resume them before posting.');
+            return;
+          }
+          const price = Number($('offerPriceInput').value);
+          const svc = $('offerSvcInput').value.trim();
+          const mins = Number($('offerMinSelect').value);
+          if (!svc || !price || price < 10) {
+            toast('Enter a valid service and price in rupees.');
+            return;
+          }
+          deals.unshift({
+            id: state.nextDealId++,
+            shop: s.id,
+            cat: s.cat,
+            svc,
+            price,
+            off: state.formOff,
+            seats: state.formSeats,
+            ends: now() + mins * 60000,
+          });
+          state.posted++;
+          renderShopConsole();
+          toast(`Offer posted for ${s.name}. Live in Deals right now.`);
+        });
+
+        $('redeemBtn').addEventListener('click', redeemCustomerPin);
+        $('redeemPinInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            redeemCustomerPin();
+          }
+        });
+
+        $('repeatRuleForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const s = shopOf(state.selectedShopId);
+          const from = $('rpFrom').value;
+          const to = $('rpTo').value;
+          const price = Number($('offerPriceInput').value) || 200;
+          if (!from || !to || to <= from) {
+            toast('End time must be after start time.');
+            return;
+          }
+          rules.push({
+            id: state.nextRuleId++,
+            shop: s.id,
+            days: $('rpDays').value.split(',').map(Number),
+            from,
+            to,
+            svc: $('offerSvcInput').value.trim() || 'Service',
+            price,
+            off: Number($('rpOff').value),
+            seats: state.formSeats,
+            cat: s.cat,
+            on: true,
+            last: '',
+          });
+          renderRepeatRules(s);
+          runScheduledRules();
+          toast('Repeat weekday offer saved.');
+        });
+
+        // Official GST Verification inside Shop & GST tab
+        $('shopGstSampleBtn').addEventListener('click', () => {
+          $('shopGstInput').value = generateSampleGstin();
+        });
+
+        $('shopGstForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const s = shopOf(state.selectedShopId);
+          const raw = $('shopGstInput').value.trim().toUpperCase();
+          const btn = $('shopGstSubmitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Verifying...';
+
+          const result = await verifyGstinOfficial(raw);
+          btn.disabled = false;
+          btn.textContent = 'Verify GSTIN officially';
+
+          if (!result.ok) {
+            $('shopGstResult').innerHTML = `<div class="status-banner show err" style="margin-top: 0;">${esc(result.error)}</div>`;
+            return;
+          }
+
+          const d = result.data;
+          s.gst = d.gstin;
+          s.gstLabel = d.registry?.tradeName
+            ? `${d.registry.tradeName} · ${d.registry.status || 'Active'}`
+            : `${d.decoded?.entityType || 'Verified'} · ${d.decoded?.stateName || 'India'}`;
+          if (state.user) {
+            state.user.gst = d.gstin;
+            state.user.gstInfo = d.decoded;
+          }
+
+          $('shopGstResult').innerHTML = `
+            <div class="status-banner show ok" style="margin-top: 0;">
+              <div><strong>${esc(d.gstin)}</strong> — ${d.liveRegistryChecked ? 'Live GSTN Registry Verified' : 'Official GSTN Mod-36 Checksum Passed'}</div>
+              <div style="font-weight: 400; margin-top: 4px;">
+                State: ${esc(d.decoded?.stateName || '-')} · PAN: ${esc(d.decoded?.pan || '-')} · Entity: ${esc(d.decoded?.entityType || '-')}
+              </div>
+              ${
+                d.registry?.legalName
+                  ? `<div style="font-weight: 400; margin-top: 2px;">Legal Name: ${esc(d.registry.legalName)} · Status: ${esc(d.registry.status || 'Active')}</div>`
+                  : `<div style="font-weight: 400; margin-top: 4px;">${esc(d.message || '')}</div>`
+              }
+            </div>
+          `;
+          renderShopConsole();
+          toast('GSTIN verified and saved to shop.');
+        });
+
+        // GST Gate Modal (during Shop Owner sign-in)
+        $('gstGateSampleBtn').addEventListener('click', () => {
+          $('gstGateInput').value = generateSampleGstin();
+          setBanner($('gstGateFeedback'), '', '');
+        });
+
+        $('gstGateBackBtn').addEventListener('click', () => {
+          $('gstGateModal').classList.remove('open');
+          state.pendingOwnerSignIn = null;
+        });
+
+        $('gstGateSkipBtn').addEventListener('click', () => {
+          $('gstGateModal').classList.remove('open');
+          if (state.pendingOwnerSignIn) {
+            const { userObj, shopId } = state.pendingOwnerSignIn;
+            finishSignIn(userObj, shopId);
+          }
+        });
+
+        $('gstGateForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = $('gstGateSubmitBtn');
+          btn.disabled = true;
+          btn.textContent = 'Verifying...';
+          const result = await verifyGstinOfficial($('gstGateInput').value);
+          btn.disabled = false;
+          btn.textContent = 'Verify & open Partner Console';
+
+          if (!result.ok) {
+            setBanner($('gstGateFeedback'), result.error, 'err');
+            return;
+          }
+
+          $('gstGateModal').classList.remove('open');
+          if (state.pendingOwnerSignIn) {
+            const { userObj, shopId } = state.pendingOwnerSignIn;
+            userObj.gst = result.data.gstin;
+            userObj.gstInfo = result.data.decoded;
+            finishSignIn(userObj, shopId);
+          }
+        });
+
+        // Add Shop Form
+        $('addShopGpsBtn').addEventListener('click', () => {
+          if (!navigator.geolocation) {
+            toast('GPS is unavailable here. Enter approximate km instead.');
+            return;
+          }
+          $('addShopGpsBtn').textContent = 'Locating...';
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              state.addShopPin = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+              $('addShopGpsBtn').textContent = 'Shop GPS location saved';
+              toast('Shop GPS coordinates captured.');
+            },
+            () => {
+              $('addShopGpsBtn').textContent = 'Use my current GPS as shop location';
+              toast('Could not read GPS. Using distance field instead.');
+            },
+            { enableHighAccuracy: true, timeout: 9000 }
+          );
+        });
+
+        $('addShopForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!$('addShopOwnCheck').checked) {
+            toast('Please confirm that you own or manage this shop.');
+            return;
+          }
+          const name = $('addShopName').value.trim();
+          const area = $('addShopArea').value.trim() || 'City Centre';
+          const cat = $('addShopCat').value;
+          const km = Number($('addShopKm').value) || 1;
+          if (!name) return;
+          if (shops.some((s) => s.name.toLowerCase() === name.toLowerCase())) {
+            toast('A shop with that name already exists.');
+            return;
+          }
+
+          const coords = state.addShopPin || {
+            lat: state.here.lat,
+            lng: state.here.lng + km / (111.32 * Math.cos((state.here.lat * Math.PI) / 180)),
+          };
+
+          const newShop = {
+            id: state.nextShopId++,
+            name,
+            area,
+            baseArea: area,
+            km,
+            wait: 0,
+            cat,
+            lat: coords.lat,
+            lng: coords.lng,
+            paused: false,
+            owner: state.user ? state.user.name : 'Owner',
+            gst: state.user?.gst || null,
+            gstLabel: state.user?.gst ? 'Verified · ' + (state.user.gstInfo?.stateName || 'India') : 'Unverified',
+          };
+          shops.push(newShop);
+          state.addShopPin = null;
+          $('addShopGpsBtn').textContent = 'Use my current GPS as shop location';
+          $('addShopForm').reset();
+          recalcDistances();
+          state.selectedShopId = newShop.id;
+          state.shopSubView = 'counter';
+          syncShopComposerDefaults();
+          syncAppView();
+          toast(`${name} added. Post your first empty-chair offer now.`);
+        });
+
+        // MAP & REVIEWS MODAL
+        function openInfoModal(shopId) {
+          state.infoShopId = shopId;
+          const s = shopOf(shopId);
+          if (!s) return;
+          $('infoTitle').textContent = s.name;
+          $('infoMeta').textContent = `${catName(s.cat)} · ${s.area} · ${s.km} km (~${etaText(s.km)})${s.gst ? ' · GST verified' : ''}`;
+
+          const mapQuery = encodeURIComponent(`${s.name}, ${s.area}`);
+          $('infoMapFrame').src = `https://maps.google.com/maps?q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+          $('infoDirLink').href =
+            `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}` +
+            (state.here.gps ? `&origin=${state.here.lat},${state.here.lng}` : '');
+          $('infoGoogleLink').href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+          renderInfoReviews();
+          $('infoModal').classList.add('open');
+        }
+
+        function renderInfoReviews() {
+          const list = reviews[state.infoShopId] || [];
+          $('infoReviewsList').innerHTML = list.length
+            ? list
+                .map(
+                  (r) => `
+                    <div class="list-row">
+                      <div>
+                        <div class="list-row-title">${'★'.repeat(r.r)} <span style="font-weight: 600;">${esc(r.n)}</span></div>
+                        <div class="list-row-meta" style="color: var(--ink);">${esc(r.t)}</div>
+                        <div class="list-row-meta">${r.v ? 'Verified visit' : 'Community review'}</div>
+                      </div>
+                    </div>
+                  `
+                )
+                .join('')
+            : '<div class="list-row-meta">No customer reviews yet. Be the first after your visit.</div>';
+        }
+
+        $('reviewForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const text = $('revText').value.trim();
+          if (!text) return;
+          const verified = state.bookings.some((b) => b.shop === state.infoShopId && b.status === 'redeemed');
+          (reviews[state.infoShopId] = reviews[state.infoShopId] || []).unshift({
+            n: state.user ? state.user.name : 'Customer',
+            r: Number($('revRating').value),
+            t: text,
+            v: verified,
+          });
+          $('revText').value = '';
+          renderInfoReviews();
+          if (state.user && state.user.role === 'customer' && state.custSubView === 'deals') renderCustomerDeals();
+          toast(verified ? 'Posted as a verified visit.' : 'Review posted.');
+        });
+
+        // LOCATION MODAL (BLINKIT-STYLE GPS)
+        function setLocation(lat, lng, name, sub, gps) {
+          state.here = { lat, lng, name, sub, gps: Boolean(gps) };
+          shops.forEach((s) => {
+            if (!s.owner && s.baseArea) {
+              s.area = s.baseArea + ', ' + (gps ? 'near you' : name);
+            }
+          });
+          recalcDistances();
+          $('locModal').classList.remove('open');
+          if (state.user && state.user.role === 'customer') renderCustomerDeals();
+          toast(`Location set to ${name}. Distances updated.`);
+        }
+
+        $('areaPresetGrid').innerHTML = AREA_PRESETS.map(
+          (a, i) => `<button type="button" class="filter-btn" data-area-idx="${i}">${esc(a.name)}</button>`
+        ).join('');
+        $('areaPresetGrid')
+          .querySelectorAll('[data-area-idx]')
+          .forEach((b) =>
+            b.addEventListener('click', () => {
+              const a = AREA_PRESETS[Number(b.getAttribute('data-area-idx'))];
+              setLocation(a.lat, a.lng, a.name, a.sub, false);
+            })
+          );
+
+        $('openLocBtn').addEventListener('click', () => {
+          setBanner($('gpsStatusBanner'), '', '');
+          $('locModal').classList.add('open');
+        });
+
+        $('detectGpsBtn').addEventListener('click', () => {
+          if (!navigator.geolocation) {
+            setBanner($('gpsStatusBanner'), 'GPS is not supported in this browser. Pick an area below.', 'err');
+            return;
+          }
+          setBanner($('gpsStatusBanner'), 'Detecting your GPS coordinates...', 'info');
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              setLocation(
+                pos.coords.latitude,
+                pos.coords.longitude,
+                'Current GPS location',
+                `Live GPS · accuracy ~${Math.round(pos.coords.accuracy)} m`,
+                true
+              );
+            },
+            (err) => {
+              setBanner(
+                $('gpsStatusBanner'),
+                err.code === 1
+                  ? 'Location permission denied. Pick a city area or type your locality below.'
+                  : 'Could not get a GPS fix right now. Pick an area below.',
+                'err'
+              );
+            },
+            { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 }
+          );
+        });
+
+        $('customAreaForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = $('customAreaInput').value.trim();
+          if (!val) return;
+          setLocation(state.here.lat, state.here.lng, val, 'Custom area · closest seats first', false);
+          $('customAreaInput').value = '';
+        });
+
+        // CUSTOMER SEARCH, SORT, ALERTS
+        $('searchInput').addEventListener('input', (e) => {
+          state.q = e.target.value.trim().toLowerCase();
+          renderCustomerDeals();
+        });
+
+        $('sortSelect').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderCustomerDeals();
+        });
+
+        [
+          ['prefDays', 'days'],
+          ['prefSlot', 'slot'],
+          ['prefKm', 'km'],
+          ['prefCat', 'cat'],
+        ].forEach(([id, key]) => {
+          $(id).addEventListener('change', () => {
+            state.alertPrefs[key] = key === 'km' ? Number($(id).value) : $(id).value;
+            renderCustomerAccount();
+          });
+        });
+
+        $('sendTestAlertBtn').addEventListener('click', () => {
+          const best = matchAlerts()[0];
+          toast(
+            best
+              ? `Alert: ${shopOf(best.shop).name} has ${best.off}% off (${shopOf(best.shop).km} km away).`
+              : 'No live offers match your selected free window right now.'
+          );
+        });
+
+        // TOP BAR & ACCOUNT MODAL
+        $('brandBtn').addEventListener('click', () => {
+          if (!state.user) return;
+          if (state.user.role === 'customer') state.custSubView = 'deals';
+          else state.shopSubView = 'counter';
+          syncAppView();
+        });
+
+        $('switchRoleBtn').addEventListener('click', () => {
+          const nextRole = state.user && state.user.role === 'shop' ? 'customer' : 'shop';
+          signOutToGateway(nextRole);
+        });
+
+        $('accountChipBtn').addEventListener('click', () => {
+          if (!state.user) return;
+          const isShop = state.user.role === 'shop';
+          $('accModalTitle').textContent = isShop ? 'Shop Owner account' : 'Customer account';
+          $('accModalBody').innerHTML = `
+            <div class="list-row"><span class="list-row-meta">Role</span><strong>${isShop ? 'Shop Owner (Partner Console)' : 'Customer'}</strong></div>
+            <div class="list-row"><span class="list-row-meta">Signed in as</span><strong>${esc(state.user.name)}</strong></div>
+            <div class="list-row"><span class="list-row-meta">Account</span><strong>${esc(state.user.via)}</strong></div>
+            ${isShop ? `<div class="list-row"><span class="list-row-meta">Active shop</span><strong>${esc(shopOf(state.selectedShopId)?.name || '-')}</strong></div>` : ''}
+            <div class="form-stack" style="margin-top: 16px;">
+              <button type="button" id="modalSwitchRoleBtn" class="btn btn-primary btn-full">
+                Switch to ${isShop ? 'Customer Deals' : 'Shop Partner Console'}
+              </button>
+              <button type="button" id="modalSignOutBtn" class="btn btn-secondary btn-full">Sign out</button>
+            </div>
+          `;
+          $('modalSwitchRoleBtn').addEventListener('click', () => signOutToGateway(isShop ? 'customer' : 'shop'));
+          $('modalSignOutBtn').addEventListener('click', () => signOutToGateway(state.user.role));
+          $('accountModal').classList.add('open');
+        });
+
+        // MODAL CLOSING
+        function closeAllModals() {
+          ['ticketModal', 'infoModal', 'locModal', 'gstGateModal', 'accountModal'].forEach((id) => $(id).classList.remove('open'));
+        }
+
+        $('ticketCloseBtn').addEventListener('click', () => $('ticketModal').classList.remove('open'));
+        $('ticketMapBtn').addEventListener('click', () => {
+          $('ticketModal').classList.remove('open');
+          openInfoModal(state.lastTicketShopId);
+        });
+        $('infoCloseX').addEventListener('click', () => $('infoModal').classList.remove('open'));
+        $('locCloseBtn').addEventListener('click', () => $('locModal').classList.remove('open'));
+        $('accModalCloseBtn').addEventListener('click', () => $('accountModal').classList.remove('open'));
+
+        ['ticketModal', 'infoModal', 'locModal', 'gstGateModal', 'accountModal'].forEach((id) => {
+          $(id).addEventListener('click', (e) => {
+            if (e.target === $(id)) $(id).classList.remove('open');
+          });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeAllModals();
+        });
+
+        // LIVE COUNTDOWN & EXPIRY LOOP
+        setInterval(() => {
+          let anyExpired = false;
+          document.querySelectorAll('[data-end]').forEach((el) => {
+            const left = Number(el.getAttribute('data-end')) - now();
+            if (left <= 0) anyExpired = true;
+            el.textContent = 'Ends in ' + fmtTimer(left);
+            el.classList.toggle('low', left < 5 * 60000);
+          });
+          if (anyExpired && state.user && state.user.role === 'customer' && state.custSubView === 'deals') {
+            renderCustomerDeals();
+          }
+
+          // Check booking reminders & auto no-show expiry
+          state.bookings.forEach((b) => {
+            if (b.status !== 'booked' || !b.due) return;
+            const left = b.due - now();
+            if (left <= 0) {
+              markNoShow(b, true);
+            } else if (!b.reminded && left <= Math.min(10 * 60000, b.win / 2)) {
+              b.reminded = true;
+              if (state.user && b.by === state.user.name) {
+                toast(`Reminder: arrive at ${shopOf(b.shop).name} by ${fmtClock(b.due)}.`);
+              }
+            }
+          });
+        }, 1000);
+
+        runScheduledRules();
+        setInterval(runScheduledRules, 30000);
+
+        // INITIAL RENDER
+        syncAppView();
+      })();
+    </script>
+  </body>
+</html>
